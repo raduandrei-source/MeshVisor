@@ -305,6 +305,18 @@
   html[data-theme="dark"] #mv-ui .icon-moon { display: none; }
   #mv-ui label { position: absolute; left: -9999px; }
 /* /mv-ui:css */
+  /* light theme: the sidebar is light too (dark theme keeps its own panel) */
+  html:not([data-theme="dark"]) {
+    --panel: #ece8de;
+    --panel-text: #3a403b;
+    --panel-text-dim: #767a71;
+  }
+  html:not([data-theme="dark"]) #sidebar { border-right: 1px solid var(--rule); }
+  html:not([data-theme="dark"]) #sidebar::-webkit-scrollbar-thumb { background: #cbc5b6; }
+  html:not([data-theme="dark"]) .brand { border-bottom-color: #d6d0c1; }
+  html:not([data-theme="dark"]) .brand .name { color: var(--ink); }
+  html:not([data-theme="dark"]) nav.toc a:hover { background: #e0dbcf; color: var(--ink); }
+  html:not([data-theme="dark"]) nav.toc a.active { background: #dbe8e1; color: var(--accent); }
   /* panel screenshots */
   figure.shot { margin: 18px 0; }
   figure.shot img { width: 260px; max-width: 100%; height: auto; display: block;
