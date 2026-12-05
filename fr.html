@@ -495,11 +495,14 @@
       <li>Cochez la case pour l'activer. Le panneau se trouve dans la barre latérale de la vue 3D (<span class="kbd">N</span>), onglet <b>MeshVisor</b>.</li>
     </ol>
     <p>
-      Testé sur Blender 4.5 – 5.3. Rebuild utilise
-      <b>PoissonRecon</b> et <b>SurfaceTrimmer</b> de Michael Kazhdan (licence MIT). Les versions compilées pour Windows
-      et Linux sont incluses dans l'add-on. Sous macOS, compilez-les depuis les sources, puis indiquez leur emplacement dans
-      <a href="#settings">Preferences › Add-ons › MeshVisor › Rebuild Executables</a>. <code>Check Executables</code>
-      confirme qu'ils sont trouvés.
+      Testé sur Blender 4.5 – 5.3. Rebuild utilise deux programmes gratuits de Michael Kazhdan,
+      <b>PoissonRecon</b> et <b>SurfaceTrimmer</b> (licence MIT). S'ils manquent, l'étape Rebuild le signale en rouge et
+      propose <code>Install Executables…</code>. Sous Windows, téléchargez sur la <a href="https://www.cs.jhu.edu/~misha/Code/PoissonRecon/">page de l'auteur</a>,
+      sous <b>Links</b>, le fichier <b>Executables: Win64</b> (<code>AdaptiveSolvers.x64.zip</code>) et choisissez-le dans
+      <code>Install Executables…</code> ; inutile de le décompresser. Sous Linux et macOS, compilez-les depuis les sources
+      (<code>git clone https://github.com/mkazhdan/PoissonRecon.git</code>, <code>cd PoissonRecon</code>, <code>make poissonrecon surfacetrimmer</code> ; sous macOS avec <code>COMPILER=clang</code>) et choisissez le dossier <code>Bin/Linux</code>. Ils sont
+      copiés dans le dossier utilisateur de Blender et restent en place lors d'une mise à jour. En détail :
+      <a href="index.html#executables">The two programs Rebuild runs</a> (en anglais).
     </p>
     <div class="callout warn">
       <b>Désinstallez l'ancienne version avant d'installer un nouveau zip.</b> L'add-on est un dossier de nombreux
@@ -1188,7 +1191,7 @@
     <table>
       <tr><th>Symptôme</th><th>Cause probable</th><th>Que faire</th></tr>
       <tr><td>Mark Hole Boundary ne ferme pas la boucle</td><td>Sommets non soudés ou jonction sur le bord</td><td>Augmenter Weld Distance ; Repair Boundary Junctions ; Weld Entire Mesh</td></tr>
-      <tr><td>Rebuild indique que les exécutables sont absents</td><td>macOS, ou le dossier bin a été supprimé</td><td>Preferences › Add-ons › MeshVisor › Rebuild Executables → indiquer PoissonRecon / SurfaceTrimmer → Check Executables</td></tr>
+      <tr><td>Rebuild indique que les exécutables sont absents</td><td>PoissonRecon et SurfaceTrimmer ne sont pas installés</td><td>Les télécharger, puis <code>Install Executables…</code> : voir Installation</td></tr>
       <tr><td>Le patch reconstruit gonfle vers l'extérieur</td><td>Poisson a comblé une zone sans points</td><td>Laisser Measure Trim Threshold activé, ou augmenter Trim Threshold ; resserrer Patch Overhang</td></tr>
       <tr><td>Fit to Reference atteint une limite</td><td>Le placement approximatif était trop éloigné</td><td>Mieux aligner à l'œil, ou utiliser Rough Fit First ; n'assouplir les limites que si vous avez confiance dans le résultat</td></tr>
       <tr><td>Patch ou Optimize est très lent</td><td>Mode Uniform sur une grande sélection</td><td>Curvature-Adaptive ; découper la zone en parties</td></tr>
@@ -1257,8 +1260,7 @@
       Orient Normals from Mesh, Trust the Cloud Inside, Accept Replaces Covered Mesh) et des nettoyages du patch (Remove Drips,
       Regularize Walls). Nouveautés expérimentales : <b>Fuse with Reference</b> (déplace le maillage sur le nuage sans rien
       construire de nouveau), <b>Sections</b> (découper le maillage en tranches et le corriger à la main, tranche par tranche) et <b>Stamp</b> dans
-      Patch (aplanir un élément sur sa surface et y reporter le relief et la texture d'une source choisie). Les exécutables
-      Poisson pour Windows sont inclus.
+      Patch (aplanir un élément sur sa surface et y reporter le relief et la texture d'une source choisie).
     </p>
     <p>
       <b>v2.0</b> : réorganisation en cinq onglets (Reference, Align, Repair, Optimize, Finish), avec un mode Simple/Advanced

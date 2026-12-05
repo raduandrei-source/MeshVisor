@@ -495,11 +495,14 @@
       <li>Spunta la casella per attivarlo. Il pannello si trova nella barra laterale della viewport 3D (<span class="kbd">N</span>), scheda <b>MeshVisor</b>.</li>
     </ol>
     <p>
-      Testato su Blender 4.5 – 5.3. Rebuild usa <b>PoissonRecon</b> e <b>SurfaceTrimmer</b> di Michael Kazhdan
-      (licenza MIT). Le versioni compilate per Windows e Linux sono incluse nell’add-on. Su macOS, compilali dai
-      sorgenti, poi indicane la posizione in
-      <a href="#settings">Preferences › Add-ons › MeshVisor › Rebuild Executables</a>. <code>Check Executables</code>
-      conferma che vengono trovati.
+      Testato su Blender 4.5 – 5.3. Rebuild usa due programmi gratuiti di Michael Kazhdan,
+      <b>PoissonRecon</b> e <b>SurfaceTrimmer</b> (licenza MIT). Se mancano, il passo Rebuild lo segnala in rosso e offre
+      <code>Install Executables…</code>. Su Windows scarica dalla <a href="https://www.cs.jhu.edu/~misha/Code/PoissonRecon/">pagina dell'autore</a>, sotto
+      <b>Links</b>, il file <b>Executables: Win64</b> (<code>AdaptiveSolvers.x64.zip</code>) e sceglilo in
+      <code>Install Executables…</code>; non serve estrarlo. Su Linux e macOS compilali dai sorgenti (<code>git clone https://github.com/mkazhdan/PoissonRecon.git</code>, <code>cd PoissonRecon</code>, <code>make poissonrecon surfacetrimmer</code>; su macOS
+      con <code>COMPILER=clang</code>) e scegli la cartella <code>Bin/Linux</code>. Vengono copiati nella cartella utente
+      di Blender e restano con gli aggiornamenti. In dettaglio:
+      <a href="index.html#executables">The two programs Rebuild runs</a> (in inglese).
     </p>
     <div class="callout warn">
       <b>Rimuovi la versione precedente prima di installare un nuovo zip.</b> L’add-on è una cartella di molti
@@ -1185,7 +1188,7 @@
     <table>
       <tr><th>Sintomo</th><th>Causa probabile</th><th>Cosa provare</th></tr>
       <tr><td>Mark Hole Boundary non chiude l’anello</td><td>Vertici non saldati o una giunzione sul bordo</td><td>Aumenta Weld Distance; Repair Boundary Junctions; Weld Entire Mesh</td></tr>
-      <tr><td>Rebuild segnala che mancano gli eseguibili</td><td>macOS, oppure la cartella bin è stata rimossa</td><td>Preferences › Add-ons › MeshVisor › Rebuild Executables → indica PoissonRecon / SurfaceTrimmer → Check Executables</td></tr>
+      <tr><td>Rebuild segnala che mancano gli eseguibili</td><td>PoissonRecon e SurfaceTrimmer non sono installati</td><td>Scaricali e usa <code>Install Executables…</code>: vedi Installazione</td></tr>
       <tr><td>La patch ricostruita si gonfia verso l’esterno</td><td>Poisson ha riempito una zona senza punti</td><td>Lascia attivo Measure Trim Threshold, o aumenta Trim Threshold; riduci Patch Overhang</td></tr>
       <tr><td>Fit to Reference raggiunge un limite</td><td>Il posizionamento approssimativo era troppo lontano</td><td>Allinea meglio a occhio, o usa Rough Fit First; allenta i limiti solo se ti fidi del risultato</td></tr>
       <tr><td>Patch o Optimize è molto lento</td><td>Modalità Uniform su una selezione grande</td><td>Curvature-Adaptive; dividi l’area in sezioni</td></tr>
@@ -1255,7 +1258,7 @@
       pulizie della patch (Remove Drips, Regularize Walls). Novità sperimentali: <b>Fuse with Reference</b> (sposta la
       mesh sulla nuvola senza costruire nulla di nuovo), <b>Sections</b> (seziona la mesh e la corregge a mano, sezione
       per sezione) e <b>Stamp</b> in Patch (appiattisce un elemento sulla sua superficie e vi copia sopra rilievo e
-      texture da una sorgente scelta da te). Gli eseguibili Poisson per Windows sono inclusi.
+      texture da una sorgente scelta da te).
     </p>
     <p>
       <b>v2.0</b>: riorganizzazione in cinque schede (Reference, Align, Repair, Optimize, Finish), con modalità

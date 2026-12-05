@@ -526,17 +526,49 @@
       <li>Install the <code>.zip</code>: drag it into the Blender window, or <code>Install from Disk</code> in the same menu.</li>
       <li>Tick the checkbox to enable it. The panel is in the 3D viewport sidebar (<span class="kbd">N</span>), tab <b>MeshVisor</b>.</li>
     </ol>
-    <p>
-      Tested on Blender 4.5 – 5.3. Rebuild uses Michael Kazhdan's
-      <b>PoissonRecon</b> and <b>SurfaceTrimmer</b> (MIT licence). The Windows and Linux builds ship inside
-      the add-on. On macOS, build them from source, then point to them in
-      <a href="#settings">Preferences › Add-ons › MeshVisor › Rebuild Executables</a>. <code>Check Executables</code>
-      confirms they are found.
-    </p>
+    <p>Tested on Blender 4.5 – 5.3.</p>
     <div class="callout warn">
       <b>Remove the old version before installing a new zip.</b> The add-on is a folder of many files, so
       installing over an old copy can leave stale files behind.
     </div>
+
+    <h3 id="executables">The two programs Rebuild runs</h3>
+    <p>
+      <a href="#repair-rebuild">Rebuild</a> and the Settings Sweep build the new surface with two free programs
+      by Michael Kazhdan, <b>PoissonRecon</b> and <b>SurfaceTrimmer</b> (MIT licence; the same code MeshLab,
+      CloudCompare and Open3D use inside). Everything else in MeshVisor works without them. When they are missing,
+      the Rebuild step says so in red and offers <code>Install Executables…</code>. You install them once: they go
+      into Blender's own user folder, so updating or reinstalling MeshVisor keeps them.
+    </p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <figure class="shot" id="shot-executables"><img src="img/panel-rebuild-executables.png" alt="At the top of the Rebuild step, in red: Rebuild needs two free programs, with the help button and Install Executables."><figcaption>At the top of Rebuild, until the two programs are installed.</figcaption></figure>
+      <figure class="shot"><img src="img/panel-rebuild-executables-preferences.png" alt="The add-on's preferences: Rebuild Executables, not installed, with Install Executables, Check Executables and a folder field."><figcaption>The same in the add-on's preferences, with <code>Check Executables</code> and a folder for one file.</figcaption></figure>
+    </div>
+    <h4>Windows</h4>
+    <ol>
+      <li>Open the author's page, <a href="https://www.cs.jhu.edu/~misha/Code/PoissonRecon/">Adaptive Multigrid Solvers</a>, and under <b>Links</b> click <b>Executables: Win64</b>. It downloads <code>AdaptiveSolvers.x64.zip</code>.</li>
+      <li>In Blender, open <b>Repair › Rebuild</b> (or <code>Edit → Preferences → Add-ons → MeshVisor</code>) and click <code>Install Executables…</code>.</li>
+      <li>Pick the zip you downloaded and confirm with the button at the bottom right of the file browser. You do not need to unpack it: MeshVisor takes the two programs it needs out of it and leaves the rest. The red note goes away and the status bar says where they were installed.</li>
+    </ol>
+    <p>
+      A folder works too: if you have unpacked the zip, pick that folder instead.
+    </p>
+    <h4>Linux and macOS</h4>
+    <p>The author publishes the source for these. Building it takes a few minutes:</p>
+    <ol>
+      <li>Install a compiler and the libraries it uses. Linux (Debian, Ubuntu): <code>sudo apt install build-essential git libpng-dev libjpeg-dev zlib1g-dev</code>. macOS: <code>xcode-select --install</code>, and with Homebrew the same libraries (<code>brew install libpng jpeg</code>).</li>
+      <li>Get the source and build the two programs:
+        <pre><code>git clone https://github.com/mkazhdan/PoissonRecon.git
+cd PoissonRecon
+make poissonrecon surfacetrimmer</code></pre>
+        On macOS add <code>COMPILER=clang</code> to the <code>make</code> line.</li>
+      <li>The programs are now in <code>PoissonRecon/Bin/Linux/</code>. In Blender, <code>Install Executables…</code> and pick that folder.</li>
+    </ol>
+    <p>
+      If they are already installed on your system (on the <code>PATH</code>), MeshVisor finds them without
+      anything else. <code>Check Executables</code> in the add-on's preferences says where the ones in use are;
+      <b>Or use a folder</b> points MeshVisor at another folder, for this .blend file only.
+    </p>
   </section>
 
   <section id="workflow">
@@ -721,7 +753,7 @@
       <li>
         <div>
           <div class="wf-head">Rebuild the damaged parts from the scan<span class="wf-where">Repair › Rebuild</span></div>
-          <p>Select the damaged region and the crop volume, pick a <b>Detail</b> preset and click <code>Rebuild &amp; Repair</code>. For a whole wall that is only slightly off, <a href="#fuse">Fuse with Reference</a> moves the mesh onto the scan instead.</p>
+          <p>Select the damaged region and the crop volume, pick a <b>Detail</b> preset and click <code>Rebuild &amp; Repair</code>. For a whole wall that is only slightly off, <a href="#fuse">Fuse with Reference</a> moves the mesh onto the scan instead. The first time, Rebuild asks you to <a href="#executables">install the two programs</a> it runs.</p>
           <p class="wf-get">You get: a new surface built from the measured points, shown next to the old one.</p>
         </div>
         <a class="wf-shot" href="#repair-rebuild"><img src="img/panel-rebuild.png" alt="The Rebuild step." loading="lazy"></a>
@@ -1395,7 +1427,7 @@
       <tr><td>Viewport Tools</td><td><b>Open Tools Pie</b>, and its shortcut.</td></tr>
       <tr><td>Quality</td><td><b>Sharp Edge Protection</b> (35°): edges sharper than this are never collapsed during Uniform refinement.</td></tr>
       <tr><td>Language</td><td>English.</td></tr>
-      <tr><td>Add-on preferences</td><td><code>Executables and Debug…</code> opens them: <b>Rebuild Executables</b> (a folder override, plus <code>Check Executables</code>),
+      <tr><td>Add-on preferences</td><td><code>Executables and Debug…</code> opens them: <a href="#executables">Rebuild Executables</a> (whether they are installed, <code>Install Executables…</code>, <code>Check Executables</code> and a folder override),
         <a href="#debug-mode">Debug Mode</a> and its log, <b>Saved Sessions</b> (logs written to disk while
         Debug Mode is on, so they survive a crash) and a <b>Crash Diagnostic</b> for Settings Sweep.</td></tr>
     </table>
@@ -1517,7 +1549,8 @@
     <table>
       <tr><th>Symptom</th><th>Likely cause</th><th>What to try</th></tr>
       <tr><td>Mark Hole Boundary does not close the loop</td><td>Unwelded vertices or a junction on the rim</td><td>Raise Weld Distance; Repair Boundary Junctions; Weld Entire Mesh</td></tr>
-      <tr><td>Rebuild says executables are missing</td><td>macOS, or the bin folder was removed</td><td>Preferences › Add-ons › MeshVisor › Rebuild Executables → point to PoissonRecon / SurfaceTrimmer → Check Executables</td></tr>
+      <tr><td>Rebuild says executables are missing</td><td>PoissonRecon and SurfaceTrimmer are not installed</td><td>Download them and click <code>Install Executables…</code>: see <a href="#executables">The two programs Rebuild runs</a></td></tr>
+      <tr><td>Install Executables says the zip holds no PoissonRecon</td><td>The wrong zip (the source code instead of the Win64 executables), or a build for another system</td><td>On Windows take <b>Executables: Win64</b>; on Linux and macOS pick the <code>Bin/Linux</code> folder of your build</td></tr>
       <tr><td>Rebuilt patch balloons outward</td><td>Poisson filled an area without points</td><td>Keep Measure Trim Threshold on, or raise Trim Threshold; tighten Patch Overhang</td></tr>
       <tr><td>Fit to Reference hits a limit</td><td>The rough placement was too far off</td><td>Align better by eye, or use Rough Fit First; relax the limits only if you trust it</td></tr>
       <tr><td>Patch or Optimize is very slow</td><td>Uniform mode on a large selection</td><td>Curvature-Adaptive; split the area into sections</td></tr>
@@ -1574,7 +1607,7 @@
   <section id="changelog">
     <h2>Changelog</h2>
     <p>
-      <b>v2.3.0</b>: <a href="#recognise-vault">Recognise Vault</a> reads a vaulted space from the points, in thin sections, and writes a report with the plan, the sections and the error figures; its profiles come from a signatures file that can be replaced without reinstalling. <a href="#missing-masonry">Missing Masonry</a> measures how much of a recognised vault has fallen and what it takes to rebuild it: volume, bricks or stone, mortar, sand and lime. The guide opens with <a href="#steps-workflow">the whole workflow</a>, step by step. <a href="#smooth-auto">Smooth Surface</a> no longer shrinks the surface and chooses its own amount against the reference cloud. Every face now carries its <a href="#provenance">provenance</a> (measured, corrected, interpolated, reconstructed, generated), written by the tools as they work and kept on export. The <a href="#deviation-report">Deviation Report</a> measures the mesh against the cloud. Fuse has an <a href="#fuse-adaptive">adaptive method</a> in Expert. Fixed: a progress bar left running in a saved file is cleared when the file is opened.
+      <b>v2.3.0</b>: <a href="#recognise-vault">Recognise Vault</a> reads a vaulted space from the points, in thin sections, and writes a report with the plan, the sections and the error figures; its profiles come from a signatures file that can be replaced without reinstalling. <a href="#missing-masonry">Missing Masonry</a> measures how much of a recognised vault has fallen and what it takes to rebuild it: volume, bricks or stone, mortar, sand and lime. The guide opens with <a href="#steps-workflow">the whole workflow</a>, step by step. <a href="#executables">Install Executables…</a> takes PoissonRecon and SurfaceTrimmer straight from the downloaded zip or a build folder and keeps them across updates. <a href="#smooth-auto">Smooth Surface</a> no longer shrinks the surface and chooses its own amount against the reference cloud. Every face now carries its <a href="#provenance">provenance</a> (measured, corrected, interpolated, reconstructed, generated), written by the tools as they work and kept on export. The <a href="#deviation-report">Deviation Report</a> measures the mesh against the cloud. Fuse has an <a href="#fuse-adaptive">adaptive method</a> in Expert. Fixed: a progress bar left running in a saved file is cleared when the file is opened.
     </p>
     <p>
       <b>v2.2.0</b>: The panel was rebuilt around the next action: a start screen, a card with the one action that comes next (progress, Stop, results, Accept and Reject), numbered steps in place of tabs, and a single <b>Expert</b> switch. Also new: presets for Detail and Smooth, adjusting Smooth and Fit after running with F9, a tools pie on Shift+Alt+V, a Diagnose list with Select and Fix, Reference split into the cloud, Display and Crop Volumes, and the executables and debug tools moved to the add-on preferences.
@@ -1589,8 +1622,7 @@
       Mesh, Trust the Cloud Inside, Accept Replaces Covered Mesh) and patch clean-ups (Remove Drips, Regularize
       Walls). New, experimental: <b>Fuse with Reference</b> (moves the mesh onto the cloud without building
       anything new), <b>Sections</b> (slice the mesh and correct it by hand, slice by slice) and <b>Stamp</b> in
-      Patch (lay an element flat onto its surface and copy relief and texture over it from a source you pick). Windows
-      Poisson executables are bundled.
+      Patch (lay an element flat onto its surface and copy relief and texture over it from a source you pick).
     </p>
     <p>
       <b>v2.0</b>: Reorganised into five tabs (Reference, Align, Repair, Optimize, Finish), with Simple/Advanced
