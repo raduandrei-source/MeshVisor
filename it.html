@@ -322,6 +322,8 @@
   .pair figure.shot { margin: 0; }
   .pair .pair-text > :first-child { margin-top: 0; }
   .pair .pair-text > h3:not(:first-child) { margin-top: 22px; }
+  figure.shot.wide img { width: 100%; max-width: 760px; }
+  figure.shot.wide figcaption { max-width: 760px; }
   .pair:target figure.shot img, figure.shot:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 700px) {
     section.has-shot > figure.shot { float: none; margin: 18px 0; }
@@ -342,7 +344,7 @@
 <div id="sidebar">
   <div class="brand">
     <div class="name">MeshVisor</div>
-    <div class="tag">Guida utente · v2.1</div>
+    <div class="tag">Guida utente · v2.2</div>
   </div>
   <nav class="toc" id="toc">
     <a href="#intro">Che cos’è</a>
@@ -618,6 +620,22 @@
         </p>
       </div>
     </div>
+    <div class="pair" id="shot-dense">
+      <figure class="shot"><img src="img/panel-dense.png" alt="Il riquadro con Dense View, Focus e Show All, sopra gli strumenti di Diagnose."></figure>
+      <div class="pair-text">
+        <h3 id="panel-dense">Mesh dense: Dense View e Focus</h3>
+        <p>
+          Una scansione di qualche milione di facce in Edit Mode è una macchia nera, perché Blender disegna ogni spigolo. Il riquadro sopra gli strumenti di Diagnose, Patch, Optimize e Finish offre due risposte. Nessuna delle due modifica la mesh, e nessun vertice viene rimosso.
+        </p>
+        <p>
+          <code>Dense View</code> mostra la superficie ombreggiata al posto del reticolo. Sopra, l'add-on disegna le facce selezionate, gli spigoli aperti (i bordi dei fori) in arancione, gli spigoli condivisi da tre o più facce in rosso e il bordo del foro marcato in verde. Finché è attiva, la selezione lavora sulle facce. Disattiva le sovrapposizioni della vista per tutto il tempo in cui una mesh è in Edit Mode, quindi la griglia, il cursore 3D e gli oggetti in reticolo come i volumi di ritaglio non sono visibili. Tornano quando esci dalla Edit Mode o disattivi Dense View.
+        </p>
+        <p>
+          <code>Focus</code> nasconde tutto ciò che è fuori dalla zona attorno alle facce selezionate e inquadra quella zona. Il pulsante con il cubo, accanto, usa come zona un volume di ritaglio. Il pannello indica quante facce sono visibili, e <code>Show All</code> riporta il resto. La parte nascosta è ancora nella mesh: Diagnose la conta, e Patch chiude un foro come sulla mesh intera. <span class="kbd">F9</span> cambia il margine tenuto attorno alla selezione.
+        </p>
+      </div>
+    </div>
+    <figure class="shot wide"><img src="img/dense-view.png" alt="La stessa mesh di 1,5 milioni di facce in Edit Mode: come la disegna Blender, e in Dense View con una selezione e i bordi di due fori."><figcaption>La stessa mesh di 1,5 milioni di facce in Edit Mode: come la disegna Blender, e in Dense View con una selezione e i bordi di due fori.</figcaption></figure>
     <h3 id="panel-presets">Preset</h3>
     <p>In Simple due impostazioni sono preset, non numeri. <b>Detail</b> di Rebuild è Draft, Normal o Fine (profondità dell'octree 6, 8 o 10), e <b>Smooth Surface</b> è Light, Medium o Strong. Expert mostra i numeri. Con un valore impostato a mano nessun preset risulta evidenziato.</p>
     <h3 id="panel-f9">Regolare dopo l'esecuzione (F9)</h3>
@@ -1224,7 +1242,7 @@
   <section id="changelog">
     <h2>Cronologia delle versioni</h2>
     <p>
-      <b>Prossima versione</b>: il pannello è stato ricostruito attorno all'azione successiva: una schermata iniziale, una scheda con l'unica azione successiva (avanzamento, Stop, risultati, Accept e Reject), passi numerati al posto delle schede e un solo interruttore <b>Expert</b>. Inoltre: preset per Detail e Smooth, regolazione di Smooth e Fit dopo l'esecuzione con F9, un menu a torta degli strumenti su Shift+Alt+V, un elenco in Diagnose con Select e Fix, Reference diviso in nuvola, Display e Crop Volumes, ed eseguibili e strumenti di debug spostati nelle preferenze dell'add-on.
+      <b>v2.2.0</b>: il pannello è stato ricostruito attorno all'azione successiva: una schermata iniziale, una scheda con l'unica azione successiva (avanzamento, Stop, risultati, Accept e Reject), passi numerati al posto delle schede e un solo interruttore <b>Expert</b>. Inoltre: preset per Detail e Smooth, regolazione di Smooth e Fit dopo l'esecuzione con F9, un menu a torta degli strumenti su Shift+Alt+V, un elenco in Diagnose con Select e Fix, Reference diviso in nuvola, Display e Crop Volumes, ed eseguibili e strumenti di debug spostati nelle preferenze dell'add-on.
     </p>
     <p>
       <b>v2.1.0</b>: la parte Fabrication è stata spostata in un add-on a sé, ModelVisor. Nuovo <b>Clean Hole First</b>
@@ -1261,7 +1279,7 @@
 </div>
 
 <footer>
-  MeshVisor 2.1 · Radu Andrei, Facoltà di Architettura, TU «Gheorghe Asachi» di Iași, con Claude di Anthropic.<br>
+  MeshVisor 2.2 · Radu Andrei, Facoltà di Architettura, TU «Gheorghe Asachi» di Iași, con Claude di Anthropic.<br>
   «Blender» è un marchio della Blender Foundation. MeshVisor è indipendente e non è affiliato alla Blender Foundation.
 </footer>
 

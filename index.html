@@ -328,11 +328,35 @@
   .pair figure.shot { margin: 0; }
   .pair .pair-text > :first-child { margin-top: 0; }
   .pair .pair-text > h3:not(:first-child) { margin-top: 22px; }
+  figure.shot.wide img { width: 100%; max-width: 760px; }
+  figure.shot.wide figcaption { max-width: 760px; }
   .pair:target figure.shot img, figure.shot:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* the whole workflow: one row per step, number, text, the panel at that step */
+  ol.wf { list-style: none; padding: 0; margin: 22px 0 30px 0; counter-reset: wf; }
+  ol.wf > li { counter-increment: wf; display: grid; grid-template-columns: 40px minmax(0, 1fr) 132px;
+               column-gap: 18px; padding: 16px 0; border-top: 1px solid var(--rule); }
+  ol.wf > li:last-child { border-bottom: 1px solid var(--rule); }
+  ol.wf > li::before { content: counter(wf); width: 34px; height: 34px; border-radius: 50%;
+               background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center;
+               font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 15px; }
+  ol.wf > li.opt::before { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  ol.wf .wf-head { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700;
+               font-size: 15.5px; color: var(--ink); margin: 5px 0 4px 0; }
+  ol.wf .wf-where { font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px;
+               color: var(--ink-soft); margin-left: 8px; }
+  ol.wf p { margin: 4px 0; font-size: 15px; }
+  ol.wf .wf-get { color: var(--ink-soft); font-size: 14px; }
+  ol.wf .wf-shot img { width: 132px; height: auto; max-height: 172px; object-fit: cover; object-position: top;
+               display: block; border-radius: 6px; border: 1px solid var(--rule); }
+  ol.wf .wf-shot { align-self: start; }
+  html[data-theme="dark"] ol.wf > li::before { background: #2e5a4c; }
+  html[data-theme="dark"] ol.wf > li.opt::before { background: transparent; color: var(--accent); }
   @media (max-width: 700px) {
     section.has-shot > figure.shot { float: none; margin: 18px 0; }
     section.has-shot table { width: 100%; }
     .pair { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+    ol.wf > li { grid-template-columns: 40px minmax(0, 1fr); }
+    ol.wf .wf-shot { display: none; }
   }
 </style>
 <!-- mv-ui:alt -->
@@ -348,7 +372,7 @@
 <div id="sidebar">
   <div class="brand">
     <div class="name">MeshVisor</div>
-    <div class="tag">User Guide · v2.1</div>
+    <div class="tag">User Guide · v2.3</div>
   </div>
   <nav class="toc" id="toc">
     <a href="#intro">What It Is</a>
@@ -358,17 +382,22 @@
     <a href="#workflow">General Flow</a>
     <a href="#panel">The Panel</a>
     <a href="#steps">Step by Step</a>
+    <a href="#steps-workflow">&nbsp;&nbsp;The Whole Workflow</a>
 
     <div class="group-label">The five steps</div>
     <a href="#reference-tab">Reference</a>
     <a href="#align-tab">Align</a>
     <a href="#repair-tab">Repair</a>
     <a href="#repair-rebuild">&nbsp;&nbsp;Rebuild</a>
+    <a href="#recognise-vault">&nbsp;&nbsp;&nbsp;&nbsp;Recognise Vault</a>
+    <a href="#missing-masonry">&nbsp;&nbsp;&nbsp;&nbsp;Missing Masonry</a>
     <a href="#repair-diagnose">&nbsp;&nbsp;Diagnose</a>
     <a href="#repair-patch">&nbsp;&nbsp;Patch</a>
     <a href="#stamp">&nbsp;&nbsp;&nbsp;&nbsp;Stamp</a>
     <a href="#optimize-tab">Optimize</a>
     <a href="#finish-tab">Finish</a>
+    <a href="#provenance">&nbsp;&nbsp;Provenance</a>
+    <a href="#deviation-report">&nbsp;&nbsp;Deviation Report</a>
 
     <div class="group-label">Expert &amp; Settings</div>
     <a href="#advanced-research">Research</a>
@@ -535,7 +564,8 @@
     <p>
       Without a reference scan, start directly at <b>Repair</b>: Diagnose, then Patch. The start
       screen offers that path as <b>Only a Mesh to Repair</b>. <a href="#panel">The Panel</a> explains the
-      card, the steps and the <b>Expert</b> switch.
+      card, the steps and the <b>Expert</b> switch; <a href="#steps-workflow">The Whole Workflow</a> goes through
+      every step in order, with what to click and what comes out.
     </p>
   </section>
 
@@ -621,8 +651,24 @@
         </p>
       </div>
     </div>
+    <div class="pair" id="shot-dense">
+      <figure class="shot"><img src="img/panel-dense.png" alt="The box with Dense View, Focus and Show All, above the Diagnose tools."></figure>
+      <div class="pair-text">
+        <h3 id="panel-dense">Dense meshes: Dense View and Focus</h3>
+        <p>
+          A scan of a few million faces is a black blob in Edit Mode, because Blender draws every edge. The box above the tools of Diagnose, Patch, Optimize and Finish has two answers. Neither of them changes the mesh, and no vertex is removed.
+        </p>
+        <p>
+          <code>Dense View</code> shows the shaded surface in place of the wire. Over it the add-on draws the selected faces, the open edges (the rims of holes) in orange, the edges shared by three or more faces in red, and the marked hole boundary in green. Selection works on faces while it is on. It switches the viewport overlays off for as long as a mesh is in Edit Mode, so the grid, the 3D cursor and wire objects such as crop volumes are not shown. They return when you leave Edit Mode or switch Dense View off.
+        </p>
+        <p>
+          <code>Focus</code> hides everything outside the region around the selected faces and zooms onto it. The cube button beside it uses a crop volume as the region. The panel shows how many faces are visible, and <code>Show All</code> brings the rest back. The hidden part is still in the mesh: Diagnose counts it, and Patch fills a hole the same way as on the whole mesh. <span class="kbd">F9</span> changes the margin kept around the selection.
+        </p>
+      </div>
+    </div>
+    <figure class="shot wide"><img src="img/dense-view.png" alt="The same mesh of 1.5 million faces in Edit Mode: as Blender draws it, and in Dense View with a selection and the rims of two holes."><figcaption>The same mesh of 1.5 million faces in Edit Mode: as Blender draws it, and in Dense View with a selection and the rims of two holes.</figcaption></figure>
     <h3 id="panel-presets">Presets</h3>
-    <p>In Simple, two settings are presets, not numbers. Rebuild's <b>Detail</b> is Draft, Normal or Fine (octree depth 6, 8 or 10), and <b>Smooth Surface</b> is Light, Medium or Strong. Expert shows the numbers. A value set by hand leaves no preset highlighted.</p>
+    <p>In Simple, Rebuild's <b>Detail</b> is a preset, not a number: Draft, Normal or Fine (octree depth 6, 8 or 10). Expert shows the number; a value set by hand leaves no preset highlighted. <b>Smooth Surface</b> chooses its own amount from the reference cloud (see <a href="#smooth-auto">Smooth Surface</a>); the Light, Medium and Strong presets of version 2.2 are in Expert, with the 2.2 method.</p>
     <h3 id="panel-f9">Adjust after running (F9)</h3>
     <p><code>Smooth Surface</code> and <code>Fit to Reference</code> can be fine-tuned after they run: press <span class="kbd">F9</span> (Adjust Last Operation), change a value, and the operation runs again with it. The panel keeps what you set there. Stamp works the same way. Patch, Remesh and Rebuild run in the background and cannot be redone this way.</p>
     <h3 id="panel-pie">Tools pie</h3>
@@ -632,7 +678,111 @@
 
   <section id="steps">
     <h2>Step by Step</h2>
-    <p>Two walk-throughs. The simple one needs no reference scan and stays in Simple. The advanced one uses a laser scan and the Expert options.</p>
+    <p>The whole workflow first, then two short walk-throughs: the simple one needs no reference scan and stays in Simple, the advanced one uses a laser scan and the Expert options.</p>
+    <h3 id="steps-workflow">The whole workflow</h3>
+    <p>
+      From a scan to a documented model, in the order the panel follows. A filled number is a step for every
+      job; an open one is for some jobs only (a vault, a fallen part, a new patch). The picture on the right is
+      the panel at that step: click it for the full description.
+    </p>
+    <ol class="wf">
+      <li>
+        <div>
+          <div class="wf-head">Start<span class="wf-where">header</span></div>
+          <p>Open the sidebar (<span class="kbd">N</span>), tab <b>MeshVisor</b>. Choose <b>Point Cloud and a Mesh</b> when you have a laser scan, <b>Only a Mesh to Repair</b> when you do not (then go straight to step 4), or <b>A Meshroom Project</b>.</p>
+          <p class="wf-get">You get: the card, which from now on always shows the next action.</p>
+        </div>
+        <a class="wf-shot" href="#panel"><img src="img/panel-start.png" alt="The start screen of the panel." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Load the reference<span class="wf-where">Reference</span></div>
+          <p><code>Load Point Clouds from Folder</code> and pick the laser scan. For a very large scan, link the <b>Full-Res</b> file and keep a thinned copy in the scene. Make it readable (point size, colour), then <code>Draw</code> a crop volume around the part you work on.</p>
+          <p class="wf-get">You get: the cloud every later step measures against.</p>
+        </div>
+        <a class="wf-shot" href="#reference-tab"><img src="img/panel-reference.png" alt="The Reference step." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Fit the mesh onto the scan<span class="wf-where">Align</span></div>
+          <p>Place the mesh roughly by eye, select it and click <code>Fit to Reference</code>, with <b>Recover Real Scale</b> on for photogrammetry. Several scans: <b>Align Multiple Scans</b>.</p>
+          <p class="wf-get">You get: the mesh in place and at its real size; the residual in the card says how well it sits.</p>
+        </div>
+        <a class="wf-shot" href="#align-tab"><img src="img/panel-align.png" alt="The Align step." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Clean up<span class="wf-where">Repair › Diagnose</span></div>
+          <p><code>Analyze</code>, then <code>Auto Repair</code> for the general problems and <code>Auto Patch Small Holes</code> for the many tiny ones. <code>Select</code> shows a problem, <code>Fix</code> repairs that kind.</p>
+          <p class="wf-get">You get: a mesh without loose bits, folded flaps and pinholes.</p>
+        </div>
+        <a class="wf-shot" href="#repair-diagnose"><img src="img/panel-diagnose.png" alt="Diagnose, with the list of problems." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Rebuild the damaged parts from the scan<span class="wf-where">Repair › Rebuild</span></div>
+          <p>Select the damaged region and the crop volume, pick a <b>Detail</b> preset and click <code>Rebuild &amp; Repair</code>. For a whole wall that is only slightly off, <a href="#fuse">Fuse with Reference</a> moves the mesh onto the scan instead.</p>
+          <p class="wf-get">You get: a new surface built from the measured points, shown next to the old one.</p>
+        </div>
+        <a class="wf-shot" href="#repair-rebuild"><img src="img/panel-rebuild.png" alt="The Rebuild step." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Check, then accept or reject<span class="wf-where">Repair › Rebuild</span></div>
+          <p>Read the deviation in the card. Tidy up with <code>Remove Drips</code> or <code>Regularize Walls</code>, correct a profile by hand in <a href="#sections">Sections</a>, then <code>Accept Repair</code> or <code>Reject</code>.</p>
+          <p class="wf-get">You get: only repairs whose distance to the scan you have seen.</p>
+        </div>
+        <a class="wf-shot" href="#panel-review"><img src="img/panel-review.png" alt="Reviewing a rebuild: deviation and Accept or Reject." loading="lazy"></a>
+      </li>
+      <li class="opt">
+        <div>
+          <div class="wf-head">Read the vault<span class="wf-where">Repair › Rebuild</span></div>
+          <p>For a vaulted space: <code>Recognise Vault</code>. It cuts the scan into slices and names each stretch (semicircular, pointed, basket-handle and so on), with its span, rise and how well it fits.</p>
+          <p class="wf-get">You get: a report with the plan, the sections and the stretches, and the ideal form of the vault.</p>
+        </div>
+        <a class="wf-shot" href="#recognise-vault"><img src="img/panel-recognise-vault-result.png" alt="Recognise Vault after a run." loading="lazy"></a>
+      </li>
+      <li class="opt">
+        <div>
+          <div class="wf-head">Measure what is missing<span class="wf-where">Repair › Rebuild</span></div>
+          <p>Where part of the vault has fallen: give its thickness and the masonry, then <code>Measure Missing Masonry</code>. Look at every zone and untick what is not missing (a window, a niche, a place the scanner did not see), then <code>Update Quantities</code>.</p>
+          <p class="wf-get">You get: the volume to rebuild and the bricks or stone, mortar, sand and lime, each with a low and a high figure, in a report.</p>
+        </div>
+        <a class="wf-shot" href="#missing-masonry"><img src="img/panel-missing-masonry-result.png" alt="Missing Masonry after a run." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Fill what the scan does not cover<span class="wf-where">Repair › Patch</span></div>
+          <p>Select one edge of the hole, <code>Mark Hole Boundary</code>, then <code>Patch</code>. Remove pipes or cables from a wall with <a href="#stamp">Stamp</a>.</p>
+          <p class="wf-get">You get: closed holes, marked as interpolated, not measured.</p>
+        </div>
+        <a class="wf-shot" href="#repair-patch"><img src="img/panel-patch.png" alt="The Patch step." loading="lazy"></a>
+      </li>
+      <li class="opt">
+        <div>
+          <div class="wf-head">Even out the triangles<span class="wf-where">Optimize</span></div>
+          <p>Select the new patch and click <code>Remesh</code>.</p>
+          <p class="wf-get">You get: a patch whose triangles match the mesh around it.</p>
+        </div>
+        <a class="wf-shot" href="#optimize-tab"><img src="img/panel-optimize.png" alt="The Optimize step." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Final checks<span class="wf-where">Finish</span></div>
+          <p><code>Validate Asset</code> and fix what is left, then <code>Normals</code> and <code>Merge</code>.</p>
+          <p class="wf-get">You get: a clean mesh, ready to export.</p>
+        </div>
+        <a class="wf-shot" href="#finish-tab"><img src="img/panel-finish.png" alt="The Finish step." loading="lazy"></a>
+      </li>
+      <li>
+        <div>
+          <div class="wf-head">Document and export<span class="wf-where">Finish</span></div>
+          <p><code>Show Classes</code> to see what is measured and what is hypothesis, <code>Deviation Report</code> for how far the result is from the scan, then <code>Export with Provenance</code> (or Blender's own <code>File › Export</code>).</p>
+          <p class="wf-get">You get: the model, and with it the proof of where every part of it comes from.</p>
+        </div>
+        <a class="wf-shot" href="#provenance"><img src="img/panel-provenance.png" alt="Provenance and Deviation Report." loading="lazy"></a>
+      </li>
+    </ol>
     <h3 id="steps-simple">Simple: repair a mesh on its own</h3>
     <ol>
       <li>Open the sidebar (<span class="kbd">N</span>), tab MeshVisor, and choose <b>Only a Mesh to Repair</b>.</li>
@@ -640,7 +790,7 @@
       <li>Click <code>Analyze</code>. The list shows what was found: <code>Select</code> shows a problem in the viewport, <code>Fix</code> repairs that kind.</li>
       <li>Click <code>Auto Repair</code> for the general problems, then <code>Auto Patch Small Holes</code> for the many tiny holes.</li>
       <li>For a larger hole, open <b>Patch</b>: select one edge of the hole, click <code>Mark Hole Boundary</code>, then <code>Patch</code>.</li>
-      <li>If a flat area is noisy, go back to <b>Diagnose</b>, pick Light, Medium or Strong, and click <code>Smooth Surface</code>.</li>
+      <li>If the surface is noisy, go back to <b>Diagnose</b> and click <code>Smooth Surface</code>; with a reference cloud picked it chooses the amount itself.</li>
       <li>Open <b>Finish</b>: <code>Validate Asset</code>, fix what is left, then export with File › Export.</li>
     </ol>
     <h3 id="steps-advanced">Advanced: rebuild from a laser scan</h3>
@@ -835,6 +985,22 @@
       <li><b>Thickness Guard</b> (on): on a thin wall, a face only follows points in the nearer half of the wall, so the side the scanner did not see is not pulled onto the side it did.</li>
       <li>Holes stay holes: Patch them first, then Fuse pulls the patch onto the cloud. If the cloud reaches fewer than 5% of the vertices, nothing changes and the message says to align first.</li>
     </ul>
+    <p id="fuse-adaptive">
+      <b>Adaptive method</b> <span class="badge">Expert</span> <span class="badge default">new in 2.3</span>.
+      <code>Fuse, Adaptive Method</code> reads the cloud differently in three ways; the button above stays the
+      2.2 method, and F9 switches between them.
+    </p>
+    <figure class="shot" id="shot-fuse-adaptive"><img src="img/panel-fuse-expert.png" alt="Fuse in Expert: Fuse with Reference, and under it Fuse, Adaptive Method."><figcaption>Fuse in Expert.</figcaption></figure>
+    <ul>
+      <li><b>It keeps relief the cloud confirms.</b> The 2.2 method compares the smoothed cloud with the mesh at full detail, so it also flattens the fine relief of the mesh. The adaptive method compares the two at the same scale, and asks the cloud, place by place, whether the fine relief of the mesh is real: where the cloud shows the same relief it is kept, where it does not (bubbles on plain plaster) it is corrected as before.</li>
+      <li><b>It looks further where the cloud is sparse.</b> The search radius follows the local spacing of the cloud, so more of the surface is supported by measurements (on a test scan of a ruin, 72 % of the vertices against 59 %).</li>
+      <li><b>No face is left turned over.</b> Where the correction would flip a thin face, the faces around it move together.</li>
+      <li><b>It records how sure each vertex is</b>, as the attribute <code>mv_fuse_sigma</code> (metres; −1 where there is no estimate). Use it to compare places, not as an absolute figure: on tests with known truth the real error was 1.3 to 4 times larger.</li>
+      <li><b>Local Smoothness</b> (F9, off): lets the correction be rougher where the mesh and the cloud disagree more. Slower.</li>
+    </ul>
+    <div class="callout">
+      <b>Which one?</b> On the test scan, judged at laser points kept aside, the adaptive method is closer in the middle of the distribution (median 34.1 mm against 35.2 mm) and a little worse in the tail (95th percentile 162.3 mm against 160.7 mm), and takes about 1.3 times as long. That is why the 2.2 method is still the one on the main button. Run the <a href="#deviation-report">Deviation Report</a> after either to see what it did on your scan.
+    </div>
 
     <h4 id="sections">Sections <span class="badge">experimental</span></h4>
     <p>
@@ -847,6 +1013,128 @@
       <li><code>Edit Section</code>: move vertices on the yellow lines (for example, push a bulge back into line), or <code>Straighten</code> a run of them. Deleting points (<span class="kbd">X</span>) removes that part of the mesh, such as a drip hanging in front of a wall.</li>
       <li><code>Apply to Mesh</code>: the mesh follows the lines. A moved point pulls firmly, untouched points hold back gently, so the edit stays local. The slices are then cut again from the new mesh.</li>
     </ul>
+
+    <h4 id="recognise-vault">Recognise Vault <span class="badge">experimental</span> <span class="badge default">new in 2.3</span></h4>
+    <p>
+      Reads a vaulted space from the points and says what it is, with the figures to back it. The cloud is cut
+      into thin slices across the vault, every <b>Spacing</b>; a profile is fitted to each slice (circle, ellipse,
+      pointed arch, parabola, catenary); neighbouring slices that agree make a <b>stretch</b>, and a new stretch
+      begins where the radius or the crown changes by 10 cm (a transverse arch, a change of vault). Where none of
+      the five describes the slices and a profile of the catalogue does (basket-handle, Tudor, ogee, trefoil and
+      others), the stretch is named after that profile, with its span and rise. Nothing in the
+      mesh is changed: the result is a report, a line drawing in the scene and data for scripts.
+    </p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <figure class="shot" id="shot-recognise-vault"><img src="img/panel-recognise-vault-result.png" alt="Recognise Vault in Simple, after a run: thickness, spacing, the button, the result in one sentence and Open Report."><figcaption>After a run, in Simple.</figcaption></figure>
+      <figure class="shot"><img src="img/panel-recognise-vault-expert.png" alt="Recognise Vault in Expert: direction, Skip Lowest, the three switches and the signatures file."><figcaption>In Expert: the direction, what is drawn and opened, and the signatures file.</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>What it works on</b>: the reference cloud when one is picked, otherwise the active mesh. In Edit Mode with a selection, only the points at the selected part, so one room can be read out of a whole scan.</li>
+      <li><b>Thickness</b>: how thick each slice is (5 cm by default). Thin enough to be one profile, thick enough to hold about a thousand points.</li>
+      <li><b>Spacing</b>: the distance between slices (50 cm). Use half the width of the narrowest element you want found.</li>
+      <li><b>Direction</b> <span class="badge">Expert</span>: <code>Auto</code> finds the direction in plan from the points; <code>X</code> or <code>Y</code> fix it.</li>
+      <li><b>Skip Lowest</b> <span class="badge">Expert</span>: leaves out a share of the height from the floor up, when the zone holds the floor and the foot of the walls too.</li>
+      <li><b>Compare with the Catalogue</b> <span class="badge">Expert</span>: the arch profiles of the catalogue of vaulting systems (semicircular, segmental, basket-handle, pointed, horseshoe, Tudor and others), read from the signatures file, take part in the recognition. A stretch is named after one of them when it describes the slices clearly better than the five basic profiles (a residual at least 15 % lower, on all its slices together), and a slice that fits none of the five is kept when a catalogue profile lies on it. Off, only the five basic profiles are tried, and a vault with another profile is refused or named after the nearest of them.</li>
+    </ul>
+    <figure class="shot wide"><img src="img/recognition-report-plan.png" alt="The top of a recognition report: summary figures and the plan with numbered sections."><figcaption>The report: the plan with the numbered sections (pink lines were read, grey dashed lines were not) and the stretches as pink bands.</figcaption></figure>
+    <p>
+      <b>The report</b> is one HTML file, written next to the .blend in a folder named after it
+      (<code>&lt;file&gt;_reports</code>) and opened in the browser; <code>Open Report</code> brings the last one
+      back. It holds the plan with the position of every section, the longitudinal section along the crown line,
+      the stretches with the archetype recognised and the ones that cannot be ruled out, the error figures for
+      each stretch (median deviation, p95, the share of points within 1, 2 and 5 cm), four charts along the axis,
+      and every section drawn with its fitted profile and the deviations magnified ten times. Sections that were
+      not read say why: too few points, flat, a wall, two shapes in one slice. The report language is English, or
+      Romanian when Blender is set to Romanian.
+    </p>
+    <figure class="shot wide"><img src="img/recognition-report-tables.png" alt="The tables of a recognition report: stretches, error figures, profile families and catalogue profiles."><figcaption>Stretches, error figures and the catalogue profiles that cannot be ruled out.</figcaption></figure>
+    <div class="callout">
+      <b>How to read the verdict.</b> The simplest profile that the measurements do not rule out is proposed, and the
+      others that cannot be ruled out are listed next to it. "Undecided" means two different shapes fit equally
+      well: a scan with 1–2 cm of noise cannot always tell a slightly pointed vault from an elliptical one. A
+      profile of which the scan shows less than half is not judged at all.
+    </div>
+    <p>
+      <b>Signatures.</b> The catalogue profiles are not part of the code: they come from a signatures file
+      (JSON), generated from the catalogue. The add-on ships with a built-in one; in Expert,
+      <code>Load Signatures</code> replaces it with a newer file, with no reinstall, and the arrow next to it goes
+      back to the built-in one. A file is checked before it is accepted, and a broken one changes nothing. The
+      file is only read as data.
+    </p>
+    <p>
+      <b>For scripts</b>: <code>bpy.ops.meshvisor.recognise_vault()</code> runs to the end and leaves the result
+      as JSON in the Text datablock <code>MeshVisor Vault Recognition</code> and next to the report.
+    </p>
+
+    <h4 id="missing-masonry">Missing Masonry <span class="badge">experimental</span> <span class="badge default">new in 2.3</span></h4>
+    <p>
+      Where part of a vault has fallen, measures how much masonry is missing and what it takes to rebuild it: the
+      volume, the bricks or the stone, the mortar, the sand and the lime, each as an estimate with a low and a high
+      figure. The recognised vault is the measure: the ideal intrados of every stretch, swept along its axis, is laid
+      over the scan, and wherever the scan is <b>behind</b> it (a cavity) or <b>has no points</b> (an opening), the
+      masonry is counted as missing. Nothing in the mesh is changed.
+    </p>
+    <div><figure class="shot wide"><img src="img/missing-masonry-deleni-from-below.png" alt="The Deleni cellar seen from below, as points, with the missing zones drawn in pink on the ideal intrados."><figcaption>The cellar at Deleni seen from below. The pink patches are the zones found, drawn on the ideal intrados: the large one is a collapse of about 0.9 m² made for this test by taking the points out of the scan, the two small ones are real recesses near the springing.</figcaption></figure></div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <figure class="shot" id="shot-missing-masonry"><img src="img/panel-missing-masonry-result.png" alt="Missing Masonry in Simple, after a run: thickness, masonry, the button, the result in two sentences, the list of zones and Open Report."><figcaption>After a run, in Simple: the totals, the materials and every zone, largest first.</figcaption></figure>
+      <figure class="shot"><img src="img/panel-missing-masonry-expert.png" alt="Missing Masonry in Expert, with one zone unticked and Update Quantities offered."><figcaption>In Expert, with a recess left out of the count: <code>Update Quantities</code> works the figures out again.</figcaption></figure>
+    </div>
+    <ol>
+      <li><b>Recognise the vault.</b> <code>Measure Missing Masonry</code> uses the last <a href="#recognise-vault">Recognise Vault</a> of the session, or runs it first, with its settings, on the same points.</li>
+      <li><b>Give the thickness.</b> It is not in the scan, which sees only the intrados. Measure it where the vault is broken, or from above if the extrados can be reached; the <b>±</b> says how well it is known.</li>
+      <li><b>Pick the masonry.</b> For brick, give the size of a brick and the thickness of the joint: measure a few on the mesh. For stone, the share of mortar comes from a table.</li>
+      <li><b>Measure.</b> The zones appear in the list, in the scene and in the report.</li>
+      <li><b>Look at every zone</b> in the model and untick what is not missing masonry: a window, a lunette, a place the scanner did not see. Then <code>Update Quantities</code>.</li>
+    </ol>
+    <p>The settings:</p>
+    <ul>
+      <li><b>Thickness</b> and <b>±</b>: the thickness of the vault (30 cm by default) and how well it is known. An opening is counted through the whole thickness, a cavity to its depth, never deeper than the thickness.</li>
+      <li><b>Masonry</b>: <code>Historic Brick</code> (290 × 140 × 65 mm, joint 2 cm), <code>Brick</code> (240 × 115 × 63 mm, joint 11 mm), <code>Ashlar</code>, <code>Squared Rubble</code>, <code>Random Rubble</code>, or <code>Custom Share</code>, where you give the share of mortar yourself.</li>
+      <li><b>Sand per Lime</b> <span class="badge">Expert</span>: volumes of sand to one of lime putty, 3 by default. Historic mortars are often richer, 1.5 to 2.</li>
+      <li><b>Waste</b> <span class="badge">Expert</span>: added to what is ordered (5 %).</li>
+      <li><b>Tolerance</b> <span class="badge">Expert</span>: how far behind the intrados the scan must be to count as fallen. 0 sets it from the scan: four times the roughness of the surface, 3 cm at least.</li>
+      <li><b>Cell</b> <span class="badge">Expert</span>: the intrados is cut into square cells and every cell is judged. 0 sets it from the density of the points, 3 to 25 cm.</li>
+      <li><b>Smallest Zone</b> <span class="badge">Expert</span>: smaller patches are drawn pale in the report and not counted (0.05 m²).</li>
+      <li><b>Follow the Deformation</b> <span class="badge">Expert</span>: an old vault has sagged and bulged. The slow deformation (a running median about 1.5 m wide) is taken out before judging, so that a vault that has moved is not taken for missing masonry. Off, everything behind the ideal form counts.</li>
+      <li><b>Measure Gaps Between Like Stretches</b> <span class="badge">Expert</span>: where the vault is gone across its whole width, the recognition finds a stretch on either side. When the two have the same archetype and size, the gap between them is measured against it.</li>
+      <li><b>Draw the Zones in the Scene</b> <span class="badge">Expert</span>: one object for every zone in the collection <code>MV Missing Masonry</code>: the ideal intrados over it, the surface that closes the vault there. Picking a zone in the list selects its object.</li>
+    </ul>
+    <figure class="shot wide"><img src="img/missing-masonry-report-map.png" alt="The top of the report: the totals, and the whole vault unrolled with the zones framed and numbered."><figcaption>The report on the cellar at Deleni: the totals and the whole vault unrolled, along the axis and along the arc from the crown. Pink: no points (the collapse made for the test, Z2); brown: cavities, darker as they are deeper.</figcaption></figure>
+    <p>
+      <b>The report</b> is written next to the .blend, like the recognition report. It holds the vault unrolled with
+      the zones, a table of the zones (where they are, their area, the depth of a cavity, the volume and its range),
+      sections through the largest ones with the ideal intrados and the extrados at the given thickness, the table of
+      materials, and what the figures assume.
+    </p>
+    <figure class="shot wide"><img src="img/missing-masonry-report-materials.png" alt="Sections through the largest zones and the table of materials: masonry, stone, mortar, sand, lime putty and quicklime, low, estimate, high and to order."><figcaption>Sections through the zones (pink line: the ideal intrados; dashed: the extrados at the given thickness) and the materials.</figcaption></figure>
+    <div class="callout">
+      <b>What the figures rest on.</b> The volume is measured; the shares of mortar are approximations from norms,
+      treatises and, for brick, the sizes of the brick and of the joint:
+      <table>
+        <tr><th>Masonry</th><th>Mortar, share of the volume</th></tr>
+        <tr><td>Ashlar, fine joints</td><td>3 to 8 %</td></tr>
+        <tr><td>Squared rubble, in courses</td><td>12 to 30 %</td></tr>
+        <tr><td>Random rubble</td><td>27 to 42 %</td></tr>
+        <tr><td>Brick, modern format, joint about 1 cm</td><td>22 to 28 %</td></tr>
+        <tr><td>Historic brick, lime joints of 1.5 to 2.5 cm</td><td>30 to 44 %</td></tr>
+      </table>
+      In a brick vault the radial joints open towards the extrados, which adds 3 to 5 points; this is worked out
+      from the thickness and the radius. The low and the high figures take the thickness and the share of mortar at
+      both ends of their ranges together, so they are the widest range, not the likely one. Most of it comes from the
+      thickness: a vault known to ± 5 cm on 30 cm is ± 17 % in volume.
+    </div>
+    <ul>
+      <li><b>A place without points is not always a collapse.</b> The scanner may not have seen it. Check every zone.</li>
+      <li>A cavity shallower than the tolerance is not counted, and a fallen layer wider than about 1.5 m is underestimated when the deformation is followed.</li>
+      <li>Beyond the first and the last stretch nothing is measured. The fill above the haunches, ribs, transverse arches and walls are not in the figures.</li>
+    </ul>
+    <p>
+      <b>For scripts</b>: <code>bpy.ops.meshvisor.missing_masonry()</code> runs to the end (and runs Recognise Vault
+      first when needed); the result is in the Text datablock <code>MeshVisor Missing Masonry</code> and next to the
+      report, as JSON. <code>bpy.ops.meshvisor.missing_masonry_update()</code> works the figures out again for the same
+      zones. Without Blender: <code>meshvisor.quantities.measure(result)</code>, <code>totals(...)</code> and
+      <code>materials(...)</code>.
+    </p>
   </section>
 
   <section id="repair-diagnose" class="has-shot">
@@ -867,13 +1155,22 @@
     </div>
     <div class="tool-card">
       <span class="tool-name">Smooth Surface</span>
-      <p>
-        Reduces reconstruction noise on flat areas (walls, floors) without rounding real edges. Edges sharper
-        than the <b>Feature Angle</b>, and every open edge, never move. Controls: <b>Strength</b>,
-        <b>Passes</b>, an optional painted <b>Vertex Group</b> for a feathered transition, and
-        <b>Selected Only</b>.
+      <p id="smooth-auto">
+        Removes scan noise without shrinking the surface <span class="badge default">new in 2.3</span>. The
+        button runs <b>Auto</b>: Taubin smoothing, which alternates a step inwards with a step outwards, so
+        a vault keeps its radius. How much to smooth is not a guess: the reference cloud is split in two halves at
+        random, the mesh is smoothed one iteration at a time, and the number kept is the one that brings the mesh
+        closest to the half that was held out. Too little leaves the noise; too much starts to remove real relief,
+        and the held-out points show where that begins. Open edges never move.
       </p>
-      <p>In Simple the amount is a preset: Light, Medium or Strong. Fine-tune after running with <span class="kbd">F9</span>.</p>
+      <ul>
+        <li>The result line says what was chosen and what it bought, for example <i>5 iterations, error 7.2 mm → 3.2 mm</i>. A mesh that is already clean is left as it is.</li>
+        <li><b>Without a reference cloud</b>, or where the cloud has too few points, a fixed dose of 5 iterations is used and the message says it was not checked against measurements.</li>
+        <li><b>A mesh built from the same cloud</b> (a Rebuild patch, for example) cannot be judged by it. When this is detected the fixed dose is used; smooth such a mesh with the number of iterations set by hand.</li>
+        <li><b>Selected Only</b> and a painted <b>Vertex Group</b> <span class="badge">Expert</span> limit where the smoothing acts, as before.</li>
+        <li><span class="badge">Expert</span> <code>Smooth, Iterations by Hand</code> runs the same smoothing with your number, and <code>Smooth, 2.2 Method</code> is the smoothing of version 2.2 (Light, Medium, Strong, or <b>Strength</b>, <b>Passes</b> and <b>Feature Angle</b>): it does not move vertices on edges sharper than the angle, which on a noisy scan is most of them, so it changes little there, but it keeps crisp modelled edges.</li>
+      </ul>
+      <p>Fine-tune after running with <span class="kbd">F9</span>: the method, the number of iterations (it starts from the one Auto chose) and how many cloud points are used to judge.</p>
     </div>
 
     <h3>General clean-up</h3>
@@ -1006,6 +1303,58 @@
       <tr><td>Merge</td><td>One last Merge by Distance over the whole mesh (adjustable <b>Merge Distance</b>).</td></tr>
     </table>
     <p>Export with Blender's own <code>File › Export</code>. For contour boards and DXF for physical models, use ModelVisor.</p>
+
+    <h3 id="provenance">Provenance: what is measured and what is hypothesis <span class="badge default">new in 2.3</span></h3>
+    <p>
+      Every face of the mesh carries a class that says where its geometry comes from, so the finished model can
+      always show what is evidence and what is not. The tools write it as they work; nothing has to be filled
+      in by hand.
+    </p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <figure class="shot" id="shot-provenance"><img src="img/panel-provenance.png" alt="Provenance and Deviation Report in Simple: Show Classes, the share of each class, Export with Provenance, Deviation Report and its last result."><figcaption>Provenance and Deviation Report, in Simple.</figcaption></figure>
+      <figure class="shot"><img src="img/panel-provenance-expert.png" alt="The same two boxes in Expert: Tolerance, Declare as Measured, the import button, and the settings of the measurement."><figcaption>In Expert.</figcaption></figure>
+    </div>
+    <table>
+      <tr><th>Class</th><th>Meaning</th><th>Written by</th></tr>
+      <tr><td>Measured</td><td>Measured surface, moved by less than the <b>Tolerance</b> (3 mm).</td><td>the imported mesh</td></tr>
+      <tr><td>Corrected</td><td>Measured surface, moved onto other measurements.</td><td>Fuse and Smooth Surface, where they move the surface by more than the Tolerance; Rebuild, where the new surface has cloud points next to it; the band Stamp heals around an element</td></tr>
+      <tr><td>Interpolated</td><td>No measurement here; continued smoothly from the measured rim.</td><td>Patch; Stamp without relief</td></tr>
+      <tr><td>Reconstructed</td><td>No measurement here; built by analogy with measured surface of the same kind.</td><td>Stamp with relief copied from a source</td></tr>
+      <tr><td>Generated</td><td>No measurement and nothing to compare with; made by an algorithm alone.</td><td>Rebuild, where the new surface is far from any point</td></tr>
+    </table>
+    <p>
+      A tool can keep or lower the trust of a face, never raise it: an interpolated face that is later fused
+      stays interpolated. A face made by one of Blender's own tools takes the class of its neighbour.
+    </p>
+    <ul>
+      <li><code>Show Classes</code> colours the mesh by class in the viewport (the swatches next to each class can be changed) and the list shows the share of the surface in each. The <b>×</b> next to it goes back to the scan's own colours.</li>
+      <li><code>Mark Selected</code> (Edit Mode) sets the class of the selected faces by hand, for something the tools cannot know.</li>
+      <li><code>Export with Provenance</code> writes a PLY that carries the class and the source of every face and the uncertainty of every vertex, with a JSON file next to it (the legend, the sources, the operations, the totals). An OBJ with one material per class can be written too, for programs that read nothing else. <span class="badge">Expert</span> the import button reads such a PLY back, classes included.</li>
+      <li><span class="badge">Expert</span> <code>Declare as Measured</code> declares every face that has no class yet as measured, on a mesh that was worked on before 2.3.</li>
+    </ul>
+
+    <h3 id="deviation-report">Deviation Report <span class="badge default">new in 2.3</span></h3>
+    <p>
+      Measures the mesh against the reference cloud and writes a report: how far the surface is from the
+      measurements, and, kept apart from that, how far the tools moved it from where it was when it came in.
+      The two answer different questions. A fusion that moves a wall 7 cm onto the laser scan has a large
+      displacement and a small deviation; a mesh nobody touched has no displacement and whatever deviation the
+      photogrammetry left.
+    </p>
+    <figure class="shot wide"><img src="img/deviation-report.png" alt="The top of a deviation report: summary figures, the conclusions in words, and the surface coloured by its distance to the cloud, in plan and in elevation."><figcaption>The report: the summary, then the surface coloured by its distance to the cloud (red in front, blue behind, grey within 2 cm).</figcaption></figure>
+    <ul>
+      <li><b>What is in it</b>: the summary in words; the surface coloured by its distance to the cloud, in plan and in elevation, now and as imported; the histogram of the deviation; a table per class (median, MAD, RMS, 95th and 99th percentile, largest, the share within 1, 2 and 5 cm); the map and the histogram of the displacement; the shares of the classes. One HTML file, written next to the .blend in <code>&lt;file&gt;_reports</code>, in English, or in Romanian when Blender is set to Romanian.</li>
+      <li><b>How it measures</b>: at every vertex, the cloud points inside a small cylinder along the normal are averaged (the idea of the M3C2 distance used in surveying), so the figure is the distance to the surface the points describe, not to the nearest single point. Where there are too few points nothing is reported, and the face shows as dark grey.</li>
+      <li><b>Reach</b> <span class="badge">Expert</span> (10 cm): how far in front of and behind the surface the cloud is looked for. The deviation reported can never be larger than this, so set it to the largest error you expect.</li>
+      <li><b>Sampling Radius</b> <span class="badge">Expert</span> (0 = automatic) and <b>Fewest Points</b>: the size of the cylinder and how many points make a measurement.</li>
+      <li><b>Only Selected</b> <span class="badge">Expert</span> (Edit Mode) reports on the selected faces only.</li>
+      <li>Without a reference cloud the report still shows what was moved and the classes.</li>
+    </ul>
+    <figure class="shot wide"><img src="img/deviation-report-indices.png" alt="The histogram of the deviation, the table of indices per class and the map of the displacement."><figcaption>The histogram now and as imported, the indices per class, and the displacement the tools introduced.</figcaption></figure>
+    <div class="callout">
+      A deviation measured against the same cloud a tool has just used flatters that tool. For a figure that
+      proves something, keep part of the cloud aside (or use a second scan) and measure against that.
+    </div>
   </section>
 
   <hr class="section-rule">
@@ -1225,7 +1574,10 @@
   <section id="changelog">
     <h2>Changelog</h2>
     <p>
-      <b>Next version</b>: The panel was rebuilt around the next action: a start screen, a card with the one action that comes next (progress, Stop, results, Accept and Reject), numbered steps in place of tabs, and a single <b>Expert</b> switch. Also new: presets for Detail and Smooth, adjusting Smooth and Fit after running with F9, a tools pie on Shift+Alt+V, a Diagnose list with Select and Fix, Reference split into the cloud, Display and Crop Volumes, and the executables and debug tools moved to the add-on preferences.
+      <b>v2.3.0</b>: <a href="#recognise-vault">Recognise Vault</a> reads a vaulted space from the points, in thin sections, and writes a report with the plan, the sections and the error figures; its profiles come from a signatures file that can be replaced without reinstalling. <a href="#smooth-auto">Smooth Surface</a> no longer shrinks the surface and chooses its own amount against the reference cloud. Every face now carries its <a href="#provenance">provenance</a> (measured, corrected, interpolated, reconstructed, generated), written by the tools as they work and kept on export. The <a href="#deviation-report">Deviation Report</a> measures the mesh against the cloud. Fuse has an <a href="#fuse-adaptive">adaptive method</a> in Expert. Fixed: a progress bar left running in a saved file is cleared when the file is opened.
+    </p>
+    <p>
+      <b>v2.2.0</b>: The panel was rebuilt around the next action: a start screen, a card with the one action that comes next (progress, Stop, results, Accept and Reject), numbered steps in place of tabs, and a single <b>Expert</b> switch. Also new: presets for Detail and Smooth, adjusting Smooth and Fit after running with F9, a tools pie on Shift+Alt+V, a Diagnose list with Select and Fix, Reference split into the cloud, Display and Crop Volumes, and the executables and debug tools moved to the add-on preferences.
     </p>
     <p>
       <b>v2.1.0</b>: Fabrication moved to its own add-on, ModelVisor. New <b>Clean Hole First</b> in Patch,
@@ -1261,7 +1613,7 @@
 </div>
 
 <footer>
-  MeshVisor 2.1 · Radu Andrei, Faculty of Architecture, TU "Gheorghe Asachi" Iași, with Claude by Anthropic.<br>
+  MeshVisor 2.2 · Radu Andrei, Faculty of Architecture, TU "Gheorghe Asachi" Iași, with Claude by Anthropic.<br>
   "Blender" is a trademark of the Blender Foundation. MeshVisor is independent and not affiliated with it.
 </footer>
 

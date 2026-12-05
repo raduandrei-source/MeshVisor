@@ -322,6 +322,8 @@
   .pair figure.shot { margin: 0; }
   .pair .pair-text > :first-child { margin-top: 0; }
   .pair .pair-text > h3:not(:first-child) { margin-top: 22px; }
+  figure.shot.wide img { width: 100%; max-width: 760px; }
+  figure.shot.wide figcaption { max-width: 760px; }
   .pair:target figure.shot img, figure.shot:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 700px) {
     section.has-shot > figure.shot { float: none; margin: 18px 0; }
@@ -342,7 +344,7 @@
 <div id="sidebar">
   <div class="brand">
     <div class="name">MeshVisor</div>
-    <div class="tag">Guide de l'utilisateur · v2.1</div>
+    <div class="tag">Guide de l'utilisateur · v2.2</div>
   </div>
   <nav class="toc" id="toc">
     <a href="#intro">Présentation</a>
@@ -619,6 +621,22 @@
         </p>
       </div>
     </div>
+    <div class="pair" id="shot-dense">
+      <figure class="shot"><img src="img/panel-dense.png" alt="L'encadré avec Dense View, Focus et Show All, au-dessus des outils de Diagnose."></figure>
+      <div class="pair-text">
+        <h3 id="panel-dense">Maillages denses : Dense View et Focus</h3>
+        <p>
+          Un scan de quelques millions de faces est une tache noire en mode Édition, parce que Blender dessine chaque arête. L'encadré au-dessus des outils de Diagnose, Patch, Optimize et Finish propose deux réponses. Aucune ne modifie le maillage, et aucun sommet n'est supprimé.
+        </p>
+        <p>
+          <code>Dense View</code> montre la surface ombrée à la place du filaire. Par-dessus, l'add-on dessine les faces sélectionnées, les arêtes ouvertes (les bords des trous) en orange, les arêtes partagées par trois faces ou plus en rouge, et le bord du trou marqué en vert. Tant qu'elle est active, la sélection porte sur les faces. Elle désactive les surimpressions de la vue aussi longtemps qu'un maillage est en mode Édition : la grille, le curseur 3D et les objets en filaire comme les volumes de recadrage ne sont donc pas affichés. Ils reviennent quand vous quittez le mode Édition ou désactivez Dense View.
+        </p>
+        <p>
+          <code>Focus</code> masque tout ce qui est hors de la zone autour des faces sélectionnées et cadre la vue sur elle. Le bouton au cube, à côté, prend un volume de recadrage comme zone. Le panneau indique combien de faces sont visibles, et <code>Show All</code> ramène le reste. La partie masquée est toujours dans le maillage : Diagnose la compte, et Patch comble un trou comme sur le maillage entier. <span class="kbd">F9</span> change la marge gardée autour de la sélection.
+        </p>
+      </div>
+    </div>
+    <figure class="shot wide"><img src="img/dense-view.png" alt="Le même maillage de 1,5 million de faces en mode Édition : tel que Blender le dessine, et en Dense View avec une sélection et les bords de deux trous."><figcaption>Le même maillage de 1,5 million de faces en mode Édition : tel que Blender le dessine, et en Dense View avec une sélection et les bords de deux trous.</figcaption></figure>
     <h3 id="panel-presets">Préréglages</h3>
     <p>En mode Simple, deux réglages sont des préréglages et non des nombres. <b>Detail</b> de Rebuild vaut Draft, Normal ou Fine (profondeur d'octree 6, 8 ou 10), et <b>Smooth Surface</b> vaut Light, Medium ou Strong. Le mode Expert affiche les nombres. Avec une valeur réglée à la main, aucun préréglage n'est mis en évidence.</p>
     <h3 id="panel-f9">Ajuster après l'exécution (F9)</h3>
@@ -1227,7 +1245,7 @@
   <section id="changelog">
     <h2>Historique des versions</h2>
     <p>
-      <b>Prochaine version</b> : le panneau a été reconstruit autour de l'action suivante : un écran de démarrage, une carte qui porte la seule action suivante (progression, Stop, résultats, Accept et Reject), des étapes numérotées à la place des onglets, et un seul bouton <b>Expert</b>. S'y ajoutent : des préréglages pour Detail et Smooth, l'ajustement de Smooth et de Fit après exécution avec F9, un menu circulaire des outils sur Shift+Alt+V, une liste dans Diagnose avec Select et Fix, Reference divisé en nuage, Display et Crop Volumes, et les exécutables et outils de débogage déplacés dans les préférences de l'add-on.
+      <b>v2.2.0</b> : le panneau a été reconstruit autour de l'action suivante : un écran de démarrage, une carte qui porte la seule action suivante (progression, Stop, résultats, Accept et Reject), des étapes numérotées à la place des onglets, et un seul bouton <b>Expert</b>. S'y ajoutent : des préréglages pour Detail et Smooth, l'ajustement de Smooth et de Fit après exécution avec F9, un menu circulaire des outils sur Shift+Alt+V, une liste dans Diagnose avec Select et Fix, Reference divisé en nuage, Display et Crop Volumes, et les exécutables et outils de débogage déplacés dans les préférences de l'add-on.
     </p>
     <p>
       <b>v2.1.0</b> : la fabrication passe dans un add-on distinct, ModelVisor. Nouveau : <b>Clean Hole First</b> dans Patch,
@@ -1263,7 +1281,7 @@
 </div>
 
 <footer>
-  MeshVisor 2.1 · Radu Andrei, Faculté d'architecture, Université technique « Gheorghe Asachi » de Iași, avec Claude d'Anthropic.<br>
+  MeshVisor 2.2 · Radu Andrei, Faculté d'architecture, Université technique « Gheorghe Asachi » de Iași, avec Claude d'Anthropic.<br>
   « Blender » est une marque de la Blender Foundation. MeshVisor est indépendant et n'y est pas affilié.
 </footer>
 

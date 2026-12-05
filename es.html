@@ -322,6 +322,8 @@
   .pair figure.shot { margin: 0; }
   .pair .pair-text > :first-child { margin-top: 0; }
   .pair .pair-text > h3:not(:first-child) { margin-top: 22px; }
+  figure.shot.wide img { width: 100%; max-width: 760px; }
+  figure.shot.wide figcaption { max-width: 760px; }
   .pair:target figure.shot img, figure.shot:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 700px) {
     section.has-shot > figure.shot { float: none; margin: 18px 0; }
@@ -342,7 +344,7 @@
 <div id="sidebar">
   <div class="brand">
     <div class="name">MeshVisor</div>
-    <div class="tag">Guía del usuario · v2.1</div>
+    <div class="tag">Guía del usuario · v2.2</div>
   </div>
   <nav class="toc" id="toc">
     <a href="#intro">Qué es</a>
@@ -618,6 +620,22 @@
         </p>
       </div>
     </div>
+    <div class="pair" id="shot-dense">
+      <figure class="shot"><img src="img/panel-dense.png" alt="El recuadro con Dense View, Focus y Show All, encima de las herramientas de Diagnose."></figure>
+      <div class="pair-text">
+        <h3 id="panel-dense">Mallas densas: Dense View y Focus</h3>
+        <p>
+          Un escaneo de varios millones de caras es una mancha negra en modo Edición, porque Blender dibuja cada arista. El recuadro situado encima de las herramientas de Diagnose, Patch, Optimize y Finish ofrece dos respuestas. Ninguna modifica la malla, y no se elimina ningún vértice.
+        </p>
+        <p>
+          <code>Dense View</code> muestra la superficie sombreada en lugar del alambre. Encima, el add-on dibuja las caras seleccionadas, las aristas abiertas (los bordes de los agujeros) en naranja, las aristas compartidas por tres o más caras en rojo y el borde del agujero marcado en verde. Mientras está activa, la selección trabaja con caras. Desactiva las superposiciones de la vista mientras haya una malla en modo Edición, de modo que la cuadrícula, el cursor 3D y los objetos en alambre, como los volúmenes de recorte, no se muestran. Vuelven al salir del modo Edición o al desactivar Dense View.
+        </p>
+        <p>
+          <code>Focus</code> oculta todo lo que queda fuera de la zona que rodea las caras seleccionadas y encuadra la vista en ella. El botón del cubo, al lado, usa un volumen de recorte como zona. El panel indica cuántas caras están visibles, y <code>Show All</code> recupera el resto. La parte oculta sigue en la malla: Diagnose la cuenta, y Patch rellena un agujero igual que con la malla entera. <span class="kbd">F9</span> cambia el margen que se conserva alrededor de la selección.
+        </p>
+      </div>
+    </div>
+    <figure class="shot wide"><img src="img/dense-view.png" alt="La misma malla de 1,5 millones de caras en modo Edición: tal como la dibuja Blender, y en Dense View con una selección y los bordes de dos agujeros."><figcaption>La misma malla de 1,5 millones de caras en modo Edición: tal como la dibuja Blender, y en Dense View con una selección y los bordes de dos agujeros.</figcaption></figure>
     <h3 id="panel-presets">Preajustes</h3>
     <p>En Simple, dos ajustes son preajustes y no números. <b>Detail</b> de Rebuild es Draft, Normal o Fine (profundidad del octree 6, 8 o 10), y <b>Smooth Surface</b> es Light, Medium o Strong. Expert muestra los números. Con un valor fijado a mano, ningún preajuste aparece resaltado.</p>
     <h3 id="panel-f9">Ajustar después de ejecutar (F9)</h3>
@@ -1226,7 +1244,7 @@
   <section id="changelog">
     <h2>Historial de cambios</h2>
     <p>
-      <b>Próxima versión</b>: el panel se ha reconstruido en torno a la acción siguiente: una pantalla de inicio, una tarjeta con la única acción siguiente (progreso, Stop, resultados, Accept y Reject), pasos numerados en lugar de pestañas y un solo botón <b>Expert</b>. Además: preajustes para Detail y Smooth, ajuste de Smooth y Fit después de ejecutar con F9, un menú circular de herramientas en Shift+Alt+V, una lista en Diagnose con Select y Fix, Reference dividido en nube, Display y Crop Volumes, y los ejecutables y las herramientas de depuración trasladados a las preferencias del complemento.
+      <b>v2.2.0</b>: el panel se ha reconstruido en torno a la acción siguiente: una pantalla de inicio, una tarjeta con la única acción siguiente (progreso, Stop, resultados, Accept y Reject), pasos numerados en lugar de pestañas y un solo botón <b>Expert</b>. Además: preajustes para Detail y Smooth, ajuste de Smooth y Fit después de ejecutar con F9, un menú circular de herramientas en Shift+Alt+V, una lista en Diagnose con Select y Fix, Reference dividido en nube, Display y Crop Volumes, y los ejecutables y las herramientas de depuración trasladados a las preferencias del complemento.
     </p>
     <p>
       <b>v2.1.0</b>: Fabrication pasa a un complemento propio, ModelVisor. Nuevo <b>Clean Hole First</b> en Patch, que
@@ -1262,7 +1280,7 @@
 </div>
 
 <footer>
-  MeshVisor 2.1 · Radu Andrei, Facultad de Arquitectura, TU "Gheorghe Asachi" Iași, con Claude de Anthropic.<br>
+  MeshVisor 2.2 · Radu Andrei, Facultad de Arquitectura, TU "Gheorghe Asachi" Iași, con Claude de Anthropic.<br>
   «Blender» es una marca comercial de la Blender Foundation. MeshVisor es independiente y no está afiliado a ella.
 </footer>
 

@@ -322,6 +322,8 @@
   .pair figure.shot { margin: 0; }
   .pair .pair-text > :first-child { margin-top: 0; }
   .pair .pair-text > h3:not(:first-child) { margin-top: 22px; }
+  figure.shot.wide img { width: 100%; max-width: 760px; }
+  figure.shot.wide figcaption { max-width: 760px; }
   .pair:target figure.shot img, figure.shot:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 700px) {
     section.has-shot > figure.shot { float: none; margin: 18px 0; }
@@ -342,7 +344,7 @@
 <div id="sidebar">
   <div class="brand">
     <div class="name">MeshVisor</div>
-    <div class="tag">Benutzerhandbuch · v2.1</div>
+    <div class="tag">Benutzerhandbuch · v2.2</div>
   </div>
   <nav class="toc" id="toc">
     <a href="#intro">Was es ist</a>
@@ -620,6 +622,22 @@
         </p>
       </div>
     </div>
+    <div class="pair" id="shot-dense">
+      <figure class="shot"><img src="img/panel-dense.png" alt="Der Kasten mit Dense View, Focus und Show All über den Werkzeugen von Diagnose."></figure>
+      <div class="pair-text">
+        <h3 id="panel-dense">Dichte Meshes: Dense View und Focus</h3>
+        <p>
+          Ein Scan mit einigen Millionen Flächen ist im Edit Mode ein schwarzer Fleck, weil Blender jede Kante zeichnet. Der Kasten über den Werkzeugen von Diagnose, Patch, Optimize und Finish bietet zwei Lösungen. Keine von beiden verändert das Mesh, und kein Punkt wird entfernt.
+        </p>
+        <p>
+          <code>Dense View</code> zeigt die schattierte Oberfläche anstelle des Drahtgitters. Darüber zeichnet das Add-on die ausgewählten Flächen, die offenen Kanten (die Ränder von Löchern) in Orange, die Kanten mit drei oder mehr Flächen in Rot und den markierten Lochrand in Grün. Solange sie aktiv ist, arbeitet die Auswahl mit Flächen. Sie schaltet die Overlays des Viewports aus, solange ein Mesh im Edit Mode ist. Das Raster, der 3D-Cursor und Drahtobjekte wie Crop Volumes werden deshalb nicht angezeigt. Sie kommen zurück, wenn Sie den Edit Mode verlassen oder Dense View ausschalten.
+        </p>
+        <p>
+          <code>Focus</code> blendet alles außerhalb des Bereichs um die ausgewählten Flächen aus und zoomt darauf. Die Würfel-Schaltfläche daneben nimmt ein Crop Volume als Bereich. Das Panel zeigt, wie viele Flächen sichtbar sind, und <code>Show All</code> holt den Rest zurück. Der ausgeblendete Teil ist weiterhin im Mesh: Diagnose zählt ihn mit, und Patch füllt ein Loch genauso wie am ganzen Mesh. <span class="kbd">F9</span> ändert den Rand, der um die Auswahl erhalten bleibt.
+        </p>
+      </div>
+    </div>
+    <figure class="shot wide"><img src="img/dense-view.png" alt="Dasselbe Mesh mit 1,5 Millionen Flächen im Edit Mode: wie Blender es zeichnet, und in Dense View mit einer Auswahl und den Rändern zweier Löcher."><figcaption>Dasselbe Mesh mit 1,5 Millionen Flächen im Edit Mode: wie Blender es zeichnet, und in Dense View mit einer Auswahl und den Rändern zweier Löcher.</figcaption></figure>
     <h3 id="panel-presets">Voreinstellungen</h3>
     <p>In Simple sind zwei Einstellungen Voreinstellungen statt Zahlen. <b>Detail</b> von Rebuild ist Draft, Normal oder Fine (Octree-Tiefe 6, 8 oder 10), und <b>Smooth Surface</b> ist Light, Medium oder Strong. Expert zeigt die Zahlen. Bei einem von Hand gesetzten Wert ist keine Voreinstellung hervorgehoben.</p>
     <h3 id="panel-f9">Nach dem Ausführen anpassen (F9)</h3>
@@ -1227,7 +1245,7 @@
   <section id="changelog">
     <h2>Änderungsprotokoll</h2>
     <p>
-      <b>Nächste Version</b>: Das Panel wurde um die nächste Aktion herum neu aufgebaut: ein Startbildschirm, eine Karte mit der einen nächsten Aktion (Fortschritt, Stop, Ergebnisse, Accept und Reject), nummerierte Schritte statt Tabs und ein einziger Schalter <b>Expert</b>. Dazu kommen: Voreinstellungen für Detail und Smooth, das Anpassen von Smooth und Fit nach dem Ausführen mit F9, ein Pie-Menü der Werkzeuge auf Shift+Alt+V, eine Liste in Diagnose mit Select und Fix, Reference aufgeteilt in Wolke, Display und Crop Volumes, sowie Executables und Debug-Werkzeuge in den Add-on-Einstellungen.
+      <b>v2.2.0</b>: Das Panel wurde um die nächste Aktion herum neu aufgebaut: ein Startbildschirm, eine Karte mit der einen nächsten Aktion (Fortschritt, Stop, Ergebnisse, Accept und Reject), nummerierte Schritte statt Tabs und ein einziger Schalter <b>Expert</b>. Dazu kommen: Voreinstellungen für Detail und Smooth, das Anpassen von Smooth und Fit nach dem Ausführen mit F9, ein Pie-Menü der Werkzeuge auf Shift+Alt+V, eine Liste in Diagnose mit Select und Fix, Reference aufgeteilt in Wolke, Display und Crop Volumes, sowie Executables und Debug-Werkzeuge in den Add-on-Einstellungen.
     </p>
     <p>
       <b>v2.1.0</b>: Fabrication ist in ein eigenes Add-on umgezogen, ModelVisor. Neu: <b>Clean Hole First</b> in Patch,
@@ -1263,7 +1281,7 @@
 </div>
 
 <footer>
-  MeshVisor 2.1 · Radu Andrei, Fakultät für Architektur, TU „Gheorghe Asachi“ Iași, mit Claude von Anthropic.<br>
+  MeshVisor 2.2 · Radu Andrei, Fakultät für Architektur, TU „Gheorghe Asachi“ Iași, mit Claude von Anthropic.<br>
   „Blender“ ist eine Marke der Blender Foundation. MeshVisor ist unabhängig und nicht mit ihr verbunden.
 </footer>
 
