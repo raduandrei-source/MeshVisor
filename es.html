@@ -397,6 +397,17 @@
   #mv-theme .icon-sun { display: none; }
   html[data-theme="dark"] #mv-theme .icon-sun { display: block; }
   html[data-theme="dark"] #mv-theme .icon-moon { display: none; }
+
+  /* phone and narrow windows: the side menu's title, theme button and search stay, at the top of the page */
+  @media (max-width: 900px) {
+    #sidebar { display: block; position: static; width: auto; padding: 60px 0 4px; overflow: visible;
+      border-right: 0; border-bottom: 1px solid var(--side-rule); }
+    #sidebar nav.toc { display: none; }
+    #sidebar .brand { border-bottom: 0; margin-bottom: 4px; }
+    #content code { overflow-wrap: anywhere; }            /* long commands and URLs wrap */
+    #content table { display: block; overflow-x: auto; }
+    #content pre { max-width: 100%; overflow-x: auto; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
