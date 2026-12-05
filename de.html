@@ -315,8 +315,7 @@
   html:not([data-theme="dark"]) #sidebar::-webkit-scrollbar-thumb { background: #cbc5b6; }
   html:not([data-theme="dark"]) .brand { border-bottom-color: #d6d0c1; }
   html:not([data-theme="dark"]) .brand .name { color: var(--ink); }
-  html:not([data-theme="dark"]) nav.toc a:hover { background: #e0dbcf; color: var(--ink); }
-  html:not([data-theme="dark"]) nav.toc a.active { background: #dbe8e1; color: var(--accent); }
+
   /* panel screenshots */
   figure.shot { margin: 18px 0; }
   figure.shot img { width: 260px; max-width: 100%; height: auto; display: block;
@@ -342,7 +341,66 @@
     section.has-shot table { width: 100%; }
     .pair { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   }
+
+  /* ---------------- Side menu: chapters, the current one open (as in the ModelVisor guide) ---------------- */
+  :root { --f-display: "Archivo Narrow", "Arial Narrow", "Roboto Condensed", sans-serif; }
+  html:not([data-theme="dark"]) { --side-rule: #d6d0c1; --side-soft: #b9d3c8; --side-field: #f7f5f0; }
+  html[data-theme="dark"] { --side-rule: #26302c; --side-soft: #2e5a4c; --side-field: #131715; }
+  .brand .name { font: 700 28px/1 var(--f-display); letter-spacing: 0.01em; }
+  h1 { font-family: var(--f-display); font-weight: 700; font-size: 46px; letter-spacing: 0.01em; }
+  #sidebar nav.toc { padding: 0 20px; }
+  #sidebar nav.toc .ch { border-top: 1px solid var(--side-rule); }
+  #sidebar nav.toc .ch > a.ch-a { display: block; padding: 9px 2px; border: 0; border-radius: 0; background: none;
+    font: 600 16.5px/1.25 var(--f-display); letter-spacing: 0.02em; color: var(--panel-text); text-decoration: none; }
+  #sidebar nav.toc .ch > a.ch-a:hover { background: none; color: var(--accent-bright); }
+  #sidebar nav.toc .ch.here > a.ch-a { color: var(--accent-bright); }
+  #sidebar nav.toc .ch.here > a.ch-a::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0;
+    background: var(--accent-bright); }
+  #sidebar nav.toc .sub { display: none; padding: 0 0 10px 6px; margin: 0 0 8px 2px; border-left: 2px solid var(--side-soft); }
+  #sidebar nav.toc .ch.here .sub { display: block; }
+  #sidebar nav.toc .sub a { display: block; padding: 3px 0 3px 10px; border: 0; border-radius: 0; background: none;
+    font-size: 13.5px; line-height: 1.35; color: var(--panel-text-dim); text-decoration: none; font-weight: 400; }
+  #sidebar nav.toc .sub a.l2 { padding-left: 22px; }
+  #sidebar nav.toc .sub a.l3 { padding-left: 34px; }
+  #sidebar nav.toc .sub a:hover, #sidebar nav.toc .sub a.active { background: none; color: var(--panel-text); }
+  #sidebar nav.toc .sub a.active { font-weight: 600; }
+  /* live search */
+  .search { position: relative; margin: 0 20px 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .search svg { position: absolute; left: 10px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%);
+    color: var(--panel-text-dim); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .search input { width: 100%; padding: 8px 30px 8px 34px; font: 400 14px inherit; font-family: inherit; color: var(--panel-text);
+    background: var(--side-field); border: 1.5px solid var(--side-rule); border-radius: 4px; -webkit-appearance: none; appearance: none; }
+  .search input::placeholder { color: var(--panel-text-dim); }
+  .search input:focus { outline: none; border-color: var(--accent-bright); }
+  .search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 500 11px ui-monospace, Consolas, monospace;
+    color: var(--panel-text-dim); border: 1px solid var(--side-rule); border-radius: 3px; padding: 0 5px; background: none; }
+  .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+  .results { margin: 0 20px 10px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .results[hidden], #sidebar nav.toc[hidden] { display: none; }
+  .r-count, .r-none { margin: 0 0 8px; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--panel-text-dim); }
+  .r-none { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
+  .r { display: block; padding: 8px 8px 9px; margin: 0 -8px; border-top: 1px solid var(--side-rule); text-decoration: none;
+    color: var(--panel-text); border-radius: 3px; }
+  .r:hover, .r.sel { background: var(--side-field); }
+  .r.sel { box-shadow: inset 3px 0 0 var(--accent-bright); }
+  .r-where { display: block; font: 600 14.5px/1.25 var(--f-display); letter-spacing: 0.02em; }
+  .r-snip { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--panel-text-dim); }
+  .r mark { background: #cfe5da; color: inherit; border-radius: 2px; padding: 0; }
+  html[data-theme="dark"] .r mark { background: #2e5a4c; color: #fff; }
+
+  /* the theme button right of the title in the side menu: only the other theme's icon */
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #mv-theme { width: 34px; height: 34px; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: transparent; color: var(--panel-text-dim); border: 1.5px solid var(--side-rule); border-radius: 4px; }
+  #mv-theme svg { width: 18px; height: 18px; }
+  #mv-theme:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+  #mv-theme .icon-sun { display: none; }
+  html[data-theme="dark"] #mv-theme .icon-sun { display: block; }
+  html[data-theme="dark"] #mv-theme .icon-moon { display: none; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&display=swap">
 <!-- mv-ui:alt -->
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="it" href="it.html">
@@ -355,49 +413,61 @@
 
 <div id="sidebar">
   <div class="brand">
-    <div class="name">MeshVisor</div>
+    <div class="brand-row"><div class="name">MeshVisor</div>
+      <button id="mv-theme" type="button" title="Design wechseln" aria-label="Design wechseln"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    </div>
     <div class="tag">Benutzerhandbuch · v2.2</div>
   </div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+    <input id="q" type="search" placeholder="Im Handbuch suchen" autocomplete="off" spellcheck="false" aria-label="Im Handbuch suchen" aria-controls="results">
+    <kbd title="/">/</kbd>
+  </div>
+  <div class="results" id="results" role="listbox" aria-label="Im Handbuch suchen" hidden></div>
   <nav class="toc" id="toc">
-    <a href="#intro">Was es ist</a>
-    <a href="#philosophy">Philosophie</a>
-    <a href="#audience">Für wen es gedacht ist</a>
-    <a href="#install">Installation</a>
-    <a href="#workflow">Allgemeiner Ablauf</a>
-    <a href="#panel">Das Panel</a>
-    <a href="#steps">Schritt für Schritt</a>
-
-    <div class="group-label">Die fünf Schritte</div>
-    <a href="#reference-tab">Reference</a>
-    <a href="#align-tab">Align</a>
-    <a href="#repair-tab">Repair</a>
-    <a href="#repair-rebuild">&nbsp;&nbsp;Rebuild</a>
-    <a href="#repair-diagnose">&nbsp;&nbsp;Diagnose</a>
-    <a href="#repair-patch">&nbsp;&nbsp;Patch</a>
-    <a href="#stamp">&nbsp;&nbsp;&nbsp;&nbsp;Stamp</a>
-    <a href="#optimize-tab">Optimize</a>
-    <a href="#finish-tab">Finish</a>
-
-    <div class="group-label">Expert &amp; Settings</div>
-    <a href="#advanced-research">Research</a>
-    <a href="#settings">Settings</a>
-
-    <div class="group-label">Grundbegriffe</div>
-    <a href="#reference-scale">Referenz &amp; realer Maßstab</a>
-    <a href="#poisson">So arbeitet Rebuild</a>
-    <a href="#density-modes">Dichtemodi</a>
-    <a href="#surface-fit">Surface Fit</a>
-    <a href="#seam-material">Seam &amp; Material</a>
-
-    <div class="group-label">Gut damit arbeiten</div>
-    <a href="#scenarios">Typische Szenarien</a>
-    <a href="#troubleshooting">Fehlerbehebung</a>
-    <a href="#debug-mode">Debug Mode</a>
-
-    <div class="group-label">Nachschlagen</div>
-    <a href="#glossary">Glossar</a>
-    <a href="#literature">Literatur</a>
-    <a href="#changelog">Änderungsprotokoll</a>
+    <div class="ch"><a class="ch-a" href="#intro">Überblick</a><div class="sub">
+      <a href="#intro">Was es ist</a>
+      <a href="#philosophy">Philosophie</a>
+      <a href="#audience">Für wen es gedacht ist</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#install">Erste Schritte</a><div class="sub">
+      <a href="#install">Installation</a>
+      <a href="#workflow">Allgemeiner Ablauf</a>
+      <a href="#panel">Das Panel</a>
+      <a href="#steps">Schritt für Schritt</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#reference-tab">Die fünf Schritte</a><div class="sub">
+      <a href="#reference-tab">Reference</a>
+      <a href="#align-tab">Align</a>
+      <a href="#repair-tab">Repair</a>
+      <a href="#repair-rebuild" class="l2">Rebuild</a>
+      <a href="#repair-diagnose" class="l2">Diagnose</a>
+      <a href="#repair-patch" class="l2">Patch</a>
+      <a href="#stamp" class="l3">Stamp</a>
+      <a href="#optimize-tab">Optimize</a>
+      <a href="#finish-tab">Finish</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#advanced-research">Expert &amp; Settings</a><div class="sub">
+      <a href="#advanced-research">Research</a>
+      <a href="#settings">Settings</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#reference-scale">Grundbegriffe</a><div class="sub">
+      <a href="#reference-scale">Referenz &amp; realer Maßstab</a>
+      <a href="#poisson">So arbeitet Rebuild</a>
+      <a href="#density-modes">Dichtemodi</a>
+      <a href="#surface-fit">Surface Fit</a>
+      <a href="#seam-material">Seam &amp; Material</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#scenarios">Gut damit arbeiten</a><div class="sub">
+      <a href="#scenarios">Typische Szenarien</a>
+      <a href="#troubleshooting">Fehlerbehebung</a>
+      <a href="#debug-mode">Debug Mode</a>
+    </div></div>
+    <div class="ch"><a class="ch-a" href="#glossary">Nachschlagen</a><div class="sub">
+      <a href="#glossary">Glossar</a>
+      <a href="#literature">Literatur</a>
+      <a href="#changelog">Änderungsprotokoll</a>
+    </div></div>
   </nav>
 </div>
 
@@ -1301,31 +1371,119 @@
 </footer>
 
 <script>
-  const sections = document.querySelectorAll('section[id]');
-  const links = document.querySelectorAll('#toc a');
-
+/* side menu: the chapter in view is open, the section in view is marked */
+(function () {
+  var subs = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = subs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   function onScroll() {
-    let currentId = null;
-    const scrollPos = window.scrollY + 120;
-    sections.forEach(sec => {
-      if (sec.offsetTop <= scrollPos) {
-        currentId = sec.id;
+    var cur = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= 120) cur = i; });
+    if (cur < 0) cur = 0;
+    subs.forEach(function (a, i) { a.classList.toggle('active', i === cur && !a.classList.contains('ch-a')); });
+    var ch = subs[cur] && subs[cur].closest('.ch');
+    document.querySelectorAll('#toc .ch').forEach(function (c) { c.classList.toggle('here', c === ch); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('load', onScroll); onScroll();
+})();
+
+/* live search over every section of the page (split at the h3 headings that have an id) */
+(function () {
+  var L = {res: "Treffer", one: "Treffer", none: "Nichts gefunden für"};
+  var q = document.getElementById('q'), box = document.getElementById('results'), nav = document.getElementById('toc');
+  var idx = null, sel = -1;
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function words(el) {             /* text with a space between elements (table cells, list items) */
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = [], n;
+    while ((n = w.nextNode())) a.push(n.nodeValue);
+    return a.join(' ');
+  }
+  function build() {
+    idx = [];
+    document.querySelectorAll('#content section[id]').forEach(function (sec) {
+      var h2 = sec.querySelector('h2'), page = h2 ? h2.textContent.trim() : '';
+      var cur = { id: sec.id, page: page, head: '', text: '' };
+      function walk(n) {
+        Array.prototype.forEach.call(n.childNodes, function (c) {
+          if (c.nodeType !== 1) { cur.text += ' ' + (c.textContent || ''); return; }
+          if (c === h2) return;
+          if (c.tagName === 'H3' && c.id) {
+            idx.push(cur); cur = { id: c.id, page: page, head: c.textContent.trim(), text: '' }; return;
+          }
+          if (c.querySelector && c.querySelector('h3[id]')) { walk(c); return; }
+          cur.text += ' ' + words(c);
+        });
       }
+      walk(sec); idx.push(cur);
     });
-    links.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+    idx.forEach(function (e) {
+      e.text = e.text.replace(/\s+/g, ' ').trim();
+      e.n = { page: norm(e.page), head: norm(e.head), text: norm(e.text) };
     });
   }
-
-  window.addEventListener('scroll', onScroll);
-  window.addEventListener('load', onScroll);
+  function snippet(text, words) {
+    var t = norm(text), at = -1;
+    words.forEach(function (w) { var i = t.indexOf(w); if (i >= 0 && (at < 0 || i < at)) at = i; });
+    var a = Math.max(0, at - 50), s = text.slice(a, a + 150), h = esc(s);
+    words.forEach(function (w) {
+      h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+    });
+    return (a > 0 ? '… ' : '') + h + (a + 150 < text.length ? ' …' : '');
+  }
+  function search() {
+    var words = norm(q.value).split(/\s+/).filter(Boolean);
+    sel = -1;
+    if (!words.length) { box.hidden = true; nav.hidden = false; box.innerHTML = ''; return; }
+    if (!idx) build();
+    var hits = [];
+    idx.forEach(function (e) {
+      var all = e.n.page + ' ' + e.n.head + ' ' + e.n.text, score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (all.indexOf(w) < 0) return;
+        score += (e.n.head.indexOf(w) >= 0 ? 6 : 0) + (e.n.page.indexOf(w) >= 0 ? 3 : 0) + Math.min(5, e.n.text.split(w).length - 1);
+      }
+      hits.push({ e: e, s: score });
+    });
+    hits.sort(function (a, b) { return b.s - a.s; });
+    nav.hidden = true; box.hidden = false;
+    if (!hits.length) { box.innerHTML = '<p class="r-none">' + L.none + ' “' + esc(q.value) + '”.</p>'; return; }
+    box.innerHTML = '<p class="r-count">' + hits.length + ' ' + (hits.length === 1 ? L.one : L.res) + '</p>' +
+      hits.slice(0, 14).map(function (h, i) {
+        var e = h.e;
+        return '<a class="r" role="option" href="#' + esc(e.id) + '"><span class="r-where">' + esc(e.page) +
+          (e.head ? ' › ' + esc(e.head) : '') + '</span><span class="r-snip">' + snippet(e.text || e.head, words) + '</span></a>';
+      }).join('');
+  }
+  var t0 = null;
+  q.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(search, 90); });
+  q.addEventListener('keydown', function (ev) {
+    var items = box.querySelectorAll('a.r');
+    if (ev.key === 'Escape') { q.value = ''; search(); q.blur(); return; }
+    if (!items.length) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+      items[sel].scrollIntoView({ block: 'nearest' });
+    } else if (ev.key === 'Enter') { ev.preventDefault(); items[sel >= 0 ? sel : 0].click(); }
+  });
+  box.addEventListener('click', function (ev) {
+    if (ev.target.closest('a.r')) setTimeout(function () { q.value = ''; search(); }, 0);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+      ev.preventDefault(); q.focus();
+    }
+  });
+})();
 </script>
 
 <!-- mv-ui:body -->
 <div id="mv-ui">
   <label for="mv-lang">Sprache</label>
   <select id="mv-lang" aria-label="Sprache"><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option><option value="es">Español</option><option value="de" selected>Deutsch</option></select>
-  <button id="mv-theme" type="button" title="Design wechseln" aria-label="Design wechseln"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
 </div>
 <script>
 (function () {
